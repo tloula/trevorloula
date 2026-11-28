@@ -4,13 +4,13 @@
  */
 import {
   DIM, GRAY, GREEN, MONO, RED, SANS, TEXT,
-  clear, ease, hud, loopAlpha, pointer, ripple, rr, seg,
+  clear, ease, loopAlpha, pointer, ripple, rr, seg,
   type Ctx, type HeroFactory,
 } from './kit';
 
 const LOOP = 15;
-const DOC = { x: 150, y: 200, w: 760, h: 640 };
-const APP = { x: 1010, y: 200, w: 760, h: 640 };
+const DOC = { x: 150, y: 130, w: 760, h: 640 };
+const APP = { x: 1010, y: 130, w: 760, h: 640 };
 const PAGE_H = 940, PAGE_GAP = 26, PAGES = 28;
 const SERIF = 'Georgia, "Times New Roman", serif';
 const BODY = `22px ${SERIF}`, LINE = 34, PAD = 60;
@@ -39,7 +39,7 @@ type Word = { s: string; x: number; line: number; slop: boolean };
 type Run = { line: number; x0: number; x1: number };
 type Page = { heading: string; words: Word[]; runs: Run[] };
 
-const SECTIONS: [string, number][] = [['Data model', 2.0], ['API', 6.0], ['Request flow', 10.0]];
+const SECTIONS: [string, number][] = [['Data model', 4.6], ['API', 7.6], ['Request flow', 10.6]];
 const NAV = { x: APP.x + 24, y: APP.y + 100, w: 170, h: 52 };
 const navY = (i: number) => NAV.y + i * (NAV.h + 10);
 const CLICK = 0.55; // pointer travel time before each click
@@ -94,7 +94,7 @@ const docvsapp: HeroFactory = (ctx) => {
   });
   const TOTAL = PAGES * (PAGE_H + PAGE_GAP) - DOC.h;
   // Scrolling starts slow and speeds up until it hits the last page.
-  const scrollAt = (t: number) => TOTAL * Math.pow(seg(t, .6, 11.2), 2.6);
+  const scrollAt = (t: number) => TOTAL * Math.pow(seg(t, 4.0, 8.6), 2.6);
 
   function drawDoc(t: number, base: number) {
     rr(ctx, DOC.x, DOC.y, DOC.w, DOC.h, 8);
@@ -115,8 +115,7 @@ const docvsapp: HeroFactory = (ctx) => {
       for (const r of pages[p].runs) {
         const y = y0 + r.line * LINE;
         if (y > top + PAGE_H - 40) continue;
-        // Slop lights up once it's scrolled into the top part of the view.
-        const lit = ease((DOC.y + DOC.h * .75 - y) / 120);
+        const lit = ease((DOC.y + DOC.h - 20 - y) / 60);
         if (lit <= 0) continue;
         const x = Math.round(DOC.x + PAD + r.x0 - 4), w = Math.round(r.x1 - r.x0 + 8);
         ctx.globalAlpha = base * lit;
@@ -277,10 +276,6 @@ const docvsapp: HeroFactory = (ctx) => {
     clear(ctx);
     ctx.globalAlpha = loopAlpha(t, LOOP);
     const base = ctx.globalAlpha;
-    const clicks = SECTIONS.filter(([, at]) => t >= at).length;
-    hud(ctx, 'PAGES', String(PAGES), DOC.x, 74);
-    hud(ctx, 'ACTUALLY READ', '0', 960, 74, RED, 'center');
-    hud(ctx, 'CLICKS TO GET IT', String(clicks), APP.x + APP.w, 74, clicks === 3 ? GREEN : TEXT, 'right');
 
     drawDoc(t, base);
     ctx.font = `28px ${MONO}`; ctx.fillStyle = DIM; ctx.textAlign = 'center';
@@ -293,7 +288,7 @@ const docvsapp: HeroFactory = (ctx) => {
     pointer(ctx, px, py);
   }
 
-  return { loop: LOOP, still: 12.5, draw };
+  return { loop: LOOP, still: 13, draw };
 };
 
 export default docvsapp;
