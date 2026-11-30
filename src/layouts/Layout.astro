@@ -14,6 +14,8 @@ interface Props {
 	title: string;
 	description?: string;
 	image?: ImageMetadata;
+	/** Generated share card under /og/, e.g. "blog/design-docs". Wins over `image`. */
+	ogImage?: string;
 	pagefindIgnore?: boolean;
 	article?: {
 		createdAt: Date;
@@ -21,16 +23,18 @@ interface Props {
 	};
 }
 
-const { title, description, image, pagefindIgnore, article } = Astro.props;
+const { title, description, image, ogImage, pagefindIgnore, article } = Astro.props;
 const pageTitle = title === name ? name : `${name} | ${title}`;
 
 const siteUrl = (Astro.site?.toString?.() || '').replace(/\/$/, '');
-const imageUrl = (() => {
+const heroUrl = (() => {
 	if (!image?.src) return `${siteUrl}/img/og.png`;
 	if (image.src.startsWith('http')) return image.src;
 	if (image.src.startsWith('/')) return `${siteUrl}${image.src}`;
 	return image.src;
 })();
+// Share cards point at the generated /og/ image; structured data keeps the full-size hero.
+const imageUrl = ogImage ? `${siteUrl}/og/${ogImage}.png` : heroUrl;
 
 // Structured data (schema.org JSON-LD) so search engines know who wrote what.
 const socials = await getCollection('socials');
@@ -47,7 +51,7 @@ const jsonLd = article
 		'@type': 'BlogPosting',
 		headline: title,
 		description,
-		image: imageUrl,
+		image: heroUrl,
 		url: Astro.url.href,
 		mainEntityOfPage: Astro.url.href,
 		datePublished: article.createdAt.toISOString(),
@@ -87,6 +91,9 @@ const jsonLd = article
 		<meta property="og:title" content={title} />
 		{description && <meta property="og:description" content={description} />}
 		<meta property="og:image" content={imageUrl} />
+		{ogImage && <meta property="og:image:width" content="1200" />}
+		{ogImage && <meta property="og:image:height" content="630" />}
+		{ogImage && <meta property="og:image:alt" content={title} />}
 		<meta property="og:url" content={Astro.url} />
 		{!article && <meta property="og:type" content="website" />}
 		<meta property="og:locale" content="en" />

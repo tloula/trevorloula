@@ -65,6 +65,8 @@ const posts = defineCollection({
       reference("tags")
     ),
     draft: z.boolean().optional().default(false),
+    /** Post ids to show first under "Read next" (the rest are picked automatically). */
+    related: z.array(z.string()).optional(),
     image: image(),
     /** Optional animated hero drawn over the static image (e.g. "threat-map"). */
     heroAnimation: z.enum([
