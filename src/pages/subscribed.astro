@@ -1,5 +1,7 @@
 ---
+import '../styles/article-list.css';
 import { getCollection } from 'astro:content';
+import ImageGlow from '../components/ImageGlow.astro';
 import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
 import Layout from '../layouts/Layout.astro';
@@ -22,12 +24,17 @@ const recent = (await getCollection('posts', (post) => post.data.draft !== true)
       <h2>In the meantime</h2>
       <div class="content-container">
         {recent.map((post) => (
-          <a href={`/blog/${post.id}/`} class="post-container">
-            <div class="post-header">
-              <h3>{post.data.title}</h3>
-              <span class="post-date">{post.data.createdAt.toLocaleDateString()}</span>
+          <a href={`/blog/${post.id}/`} class="post-container post-with-image">
+            <div class="post-image-wrapper">
+              <ImageGlow src={post.data.image} alt={post.data.title} width={120} quality={100} style="aspect-ratio: 16/9; height: auto; max-width: 120px; object-fit: cover; border-radius: 8px;" />
             </div>
-            <span>{post.data.description}</span>
+            <div class="post-content-wrapper">
+              <div class="post-header">
+                <h3>{post.data.title}</h3>
+                <span class="post-date">{post.data.createdAt.toLocaleDateString()}</span>
+              </div>
+              <span>{post.data.description}</span>
+            </div>
           </a>
         ))}
       </div>
