@@ -4,6 +4,6 @@
 // the form posts to https://assets.mailerlite.com/jsonp/<accountId>/forms/<formId>/subscribe
 // The signup form stays hidden until both are filled in.
 export const newsletter = {
-  accountId: '',
-  formId: '',
+  accountId: '2834182',
+  formId: '205521215145641734',
 };
