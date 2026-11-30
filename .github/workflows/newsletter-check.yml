@@ -1,0 +1,18 @@
+# TEMPORARY: proves the MailerLite setup works before PR #48 merges. Sends nothing. Remove before merge.
+name: Newsletter setup check
+on:
+  push:
+    branches: [claude/project-thread-ebl86a]
+    paths: [.github/workflows/newsletter-check.yml]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      MAILERLITE_API_KEY: ${{ secrets.MAILERLITE_API_KEY }}
+      NEWSLETTER_FROM: ${{ vars.NEWSLETTER_FROM }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci && npm run build
+      - run: node scripts/newsletter.mjs dist --check
