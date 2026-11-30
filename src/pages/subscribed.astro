@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import Card from '../components/Card.astro';
+import Icon from '../components/Icon.astro';
+import Layout from '../layouts/Layout.astro';
+
+// Where MailerLite sends people after they click the confirm link in the double opt-in email.
+const recent = (await getCollection('posts', (post) => post.data.draft !== true))
+  .sort((a, b) => b.data.createdAt.getTime() - a.data.createdAt.getTime())
+  .slice(0, 3);
+---
+
+<Layout title="You're subscribed" description="You'll get an email when a new post goes up." noindex pagefindIgnore>
+  <div class="subscribed">
+    <Card>
+      <h1 class="no-mt">
+        <Icon type="lucide" name="mail-check" width={28} height={28} viewBox="0 0 24 24" class="glow-icon" />
+        You're subscribed
+      </h1>
+      <p class="lead">Thanks for signing up. You'll get an email when a new post goes up.</p>
+
+      <h2>In the meantime</h2>
+      <div class="content-container">
+        {recent.map((post) => (
+          <a href={`/blog/${post.id}/`} class="post-container">
+            <div class="post-header">
+              <h3>{post.data.title}</h3>
+              <span class="post-date">{post.data.createdAt.toLocaleDateString()}</span>
+            </div>
+            <span>{post.data.description}</span>
+          </a>
+        ))}
+      </div>
+      <a class="block-link all-posts" href="/blog/">All posts →</a>
+    </Card>
+  </div>
+</Layout>
+
+<style>
+  .subscribed {
+    max-width: 760px;
+    margin: 0 auto 2rem;
+    width: 100%;
+  }
+
+  h1 {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: .75rem;
+  }
+
+  h1 :global(svg) {
+    flex-shrink: 0;
+  }
+
+  .lead {
+    color: #c7c7c7;
+    font-size: 1.125rem;
+    margin: 0 0 2rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    margin: 0 0 1rem;
+  }
+
+  .all-posts {
+    display: inline-block;
+    margin-top: 1.25rem;
+  }
+
+  @media screen and (max-width: 640px) {
+    .subscribed {
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+    }
+  }
+</style>

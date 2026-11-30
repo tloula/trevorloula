@@ -17,13 +17,15 @@ interface Props {
 	/** Generated share card under /og/, e.g. "blog/design-docs". Wins over `image`. */
 	ogImage?: string;
 	pagefindIgnore?: boolean;
+	/** Keep this page out of search results (e.g. the newsletter confirmation page). */
+	noindex?: boolean;
 	article?: {
 		createdAt: Date;
 		updatedAt?: Date;
 	};
 }
 
-const { title, description, image, ogImage, pagefindIgnore, article } = Astro.props;
+const { title, description, image, ogImage, pagefindIgnore, noindex, article } = Astro.props;
 const pageTitle = title === name ? name : `${name} | ${title}`;
 
 const siteUrl = (Astro.site?.toString?.() || '').replace(/\/$/, '');
@@ -83,6 +85,7 @@ const jsonLd = article
 		<title>{pageTitle}</title>
 		{description && <meta name="description" content={description} />}
 		<meta name="theme-color" content={themeColor}>
+		{noindex && <meta name="robots" content="noindex" />}
 
 		<link rel="canonical" href={Astro.url} />
 		<link rel="sitemap" href="/sitemap-index.xml" />
