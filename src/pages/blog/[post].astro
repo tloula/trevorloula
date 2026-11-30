@@ -9,6 +9,7 @@ import AgentReview from "../../components/heroes/AgentReview.astro";
 import ReviewLoop from "../../components/heroes/ReviewLoop.astro";
 import HeroCanvas from "../../components/heroes/HeroCanvas.astro";
 import Layout from "../../layouts/Layout.astro";
+import Subscribe from "../../components/Subscribe.astro";
 
 import type { GetStaticPaths } from "astro";
 import type { CollectionEntry } from "astro:content";
@@ -108,6 +109,7 @@ const { Content, headings } = await render(post);
       </div>
       <Content />
       <hr class="end-of-article" />
+      <Subscribe variant="inline" />
       <a href="/blog/" class="block-link" data-pagefind-ignore>← Back to blog</a>
     </Card>
     <ReadNext posts={readNext} />
