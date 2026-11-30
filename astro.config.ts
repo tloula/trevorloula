@@ -32,6 +32,8 @@ export default defineConfig({
       ],
     }),
     sitemap({
+      // The newsletter confirmation page is only for people coming from MailerLite.
+      filter: (page) => !page.endsWith('/subscribed/'),
       serialize(item) {
         const lastmod = postDates.get(new URL(item.url).pathname);
         if (lastmod && !isNaN(lastmod.getTime())) item.lastmod = lastmod.toISOString();
