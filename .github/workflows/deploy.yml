@@ -7,6 +7,11 @@ on:
     branches: [ main ]
   # Allows you to run this workflow manually from the Actions tab on GitHub.
   workflow_dispatch:
+    inputs:
+      newsletter_check:
+        description: "Only test the MailerLite setup (creates and deletes a draft campaign, sends nothing)"
+        type: boolean
+        default: false
 
 # Allow this job to clone the repo and create a page deployment
 permissions:
@@ -53,3 +58,28 @@ jobs:
       # A manual run resubmits every page; a push submits only recent changes.
       - run: node scripts/indexnow.mjs site ${{ github.event_name == 'workflow_dispatch' && '--all' || '' }}
 
+
+  # Email subscribers about posts that just went live (see scripts/newsletter.mjs).
+  # Skips itself until the MailerLite secret and sender variable are set.
+  newsletter:
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    # One at a time, so two quick deploys can't both email the same post.
+    concurrency:
+      group: newsletter
+      cancel-in-progress: false
+    env:
+      MAILERLITE_API_KEY: ${{ secrets.MAILERLITE_API_KEY }}
+      NEWSLETTER_FROM: ${{ vars.NEWSLETTER_FROM }}
+      NEWSLETTER_FROM_NAME: ${{ vars.NEWSLETTER_FROM_NAME }}
+      NEWSLETTER_GROUP_ID: ${{ vars.NEWSLETTER_GROUP_ID }}
+      NEWSLETTER_MODE: ${{ vars.NEWSLETTER_MODE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: artifact
+      - run: mkdir site && tar -xf artifact/artifact.tar -C site
+      - run: node scripts/newsletter.mjs site ${{ inputs.newsletter_check && '--check' || '' }}

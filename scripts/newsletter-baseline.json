@@ -1,0 +1,32 @@
+{
+  "_comment": "Posts published before email signups existed. These are never emailed. New posts do not need to be added here.",
+  "posts": [
+    "https://trevorloula.com/blog/big-picture/",
+    "https://trevorloula.com/blog/design-docs/",
+    "https://trevorloula.com/blog/agentic-code-review/",
+    "https://trevorloula.com/blog/agentic-coding-levels/",
+    "https://trevorloula.com/blog/cyber-hygiene-2026/",
+    "https://trevorloula.com/blog/offsite-backups/",
+    "https://trevorloula.com/blog/ensloppification/",
+    "https://trevorloula.com/blog/ai-friction/",
+    "https://trevorloula.com/blog/ai-pr-review/",
+    "https://trevorloula.com/blog/trusting-ai/",
+    "https://trevorloula.com/blog/integration-tests/",
+    "https://trevorloula.com/blog/grafana-dashboards/",
+    "https://trevorloula.com/blog/agentic-coding/",
+    "https://trevorloula.com/blog/intern-advice/",
+    "https://trevorloula.com/blog/resiliency/",
+    "https://trevorloula.com/blog/axiom-move/",
+    "https://trevorloula.com/blog/antiviruses/",
+    "https://trevorloula.com/blog/telemetry/",
+    "https://trevorloula.com/blog/ai-slop/",
+    "https://trevorloula.com/blog/vscode-keyboard-shortcuts/",
+    "https://trevorloula.com/blog/api-to-mcp/",
+    "https://trevorloula.com/blog/idors/",
+    "https://trevorloula.com/blog/healthchecks/",
+    "https://trevorloula.com/blog/api-vs-mcp/",
+    "https://trevorloula.com/blog/what-is-mcp/",
+    "https://trevorloula.com/blog/secret-management/",
+    "https://trevorloula.com/blog/app-configuration/"
+  ]
+}

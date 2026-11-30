@@ -7,6 +7,8 @@ import Icon from "../components/Icon.astro";
 import Layout from "../layouts/Layout.astro";
 import { openGraph } from 'spectre:globals';
 import ImageGlow from "../components/ImageGlow.astro";
+import Subscribe from "../components/Subscribe.astro";
+import { newsletter } from "../config/newsletter";
 
 const posts = await getCollection('posts', (post) => post.data.draft !== true);
 const tags = posts.flatMap((post) => post.data.tags.map((tag) => tag.id));
@@ -34,6 +36,11 @@ const tags = posts.flatMap((post) => post.data.tags.map((tag) => tag.id));
         ))}
       </ul>
     </Card>
+    {newsletter.accountId && newsletter.formId && (
+      <Card class="subscribe-card">
+        <Subscribe variant="card" />
+      </Card>
+    )}
   </div>
   <div class="layout-grid-right" slot="right">
 		<Card>
@@ -106,3 +113,7 @@ const tags = posts.flatMap((post) => post.data.tags.map((tag) => tag.id));
     });
   };
 </script>
+<style is:global>
+  .subscribe-card { margin-top: 2rem; }
+  @media screen and (max-width: 640px) { .subscribe-card { margin-top: 1rem; } }
+</style>

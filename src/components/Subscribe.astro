@@ -1,0 +1,176 @@
+---
+import Icon from './Icon.astro';
+import { newsletter } from '../config/newsletter';
+
+interface Props {
+  /** "card" is the standalone box on the blog page; "inline" sits at the end of a post. */
+  variant?: 'card' | 'inline';
+}
+
+const { variant = 'inline' } = Astro.props;
+const { accountId, formId } = newsletter;
+const action = `https://assets.mailerlite.com/jsonp/${accountId}/forms/${formId}/subscribe`;
+---
+
+{accountId && formId && (
+  <section class:list={['subscribe', variant]} data-pagefind-ignore aria-labelledby="subscribe-title">
+    <div class="subscribe-copy">
+      <h2 id="subscribe-title" class="no-mt">
+        <Icon type="lucide" name="mail" width={20} height={20} viewBox="0 0 24 24" class="glow-icon" />
+        Get new posts by email
+      </h2>
+      <p>One email when a new post goes up. No spam, unsubscribe anytime.</p>
+    </div>
+    <form class="subscribe-form" action={action} method="post">
+      <label for={`subscribe-email-${variant}`} class="sr-only">Email address</label>
+      <input
+        id={`subscribe-email-${variant}`}
+        type="email"
+        name="fields[email]"
+        placeholder="you@example.com"
+        autocomplete="email"
+        required
+      />
+      <input type="hidden" name="ml-submit" value="1" />
+      <input type="hidden" name="anticsrf" value="true" />
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="subscribe-status" role="status" aria-live="polite"></p>
+  </section>
+)}
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.subscribe-form').forEach((form) => {
+    const status = form.parentElement!.querySelector<HTMLParagraphElement>('.subscribe-status')!;
+    const button = form.querySelector<HTMLButtonElement>('button')!;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      status.className = 'subscribe-status';
+      status.textContent = 'Subscribing...';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false) throw new Error(data?.errors?.fields?.email?.[0] || 'failed');
+        form.reset();
+        status.classList.add('ok');
+        status.textContent = 'Almost done. Check your inbox and click the confirm link.';
+      } catch (err) {
+        status.classList.add('error');
+        status.textContent = err instanceof Error && err.message !== 'failed' && err.message !== 'Failed to fetch'
+          ? err.message
+          : 'That didn’t go through. Check the address and try again.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+</script>
+
+<style>
+  .subscribe {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .subscribe.inline {
+    border: 1px solid #2a2a2a;
+    padding: 1.25rem;
+    margin: 1.5rem 0 1.25rem;
+  }
+
+  .subscribe h2 {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin: 0 0 .25rem;
+    line-height: 1.3;
+    font-size: 1.25rem;
+  }
+
+  .subscribe h2 :global(svg) {
+    flex-shrink: 0;
+  }
+
+  .subscribe p {
+    margin: 0;
+    color: #c7c7c7;
+  }
+
+  .subscribe-form {
+    display: flex;
+    gap: .5rem;
+  }
+
+  .subscribe-form input[type="email"] {
+    flex: 1;
+    min-width: 0;
+    padding: .625rem .75rem;
+    background: #000;
+    color: #fff;
+    border: 1px solid #2a2a2a;
+    border-radius: 0;
+    font: inherit;
+    transition: border-color .15s ease;
+  }
+
+  .subscribe-form input[type="email"]::placeholder {
+    color: #6b6b6b;
+  }
+
+  .subscribe-form input[type="email"]:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  .subscribe-form button {
+    padding: .625rem 1rem;
+    background: rgba(var(--primary-rgb), .125);
+    color: #fff;
+    border: 1px solid var(--primary);
+    border-radius: 0;
+    font: inherit;
+    cursor: pointer;
+    transition: background-color .15s ease;
+  }
+
+  .subscribe-form button:hover,
+  .subscribe-form button:focus-visible {
+    background: var(--primary);
+    outline: none;
+  }
+
+  .subscribe-form button:disabled {
+    opacity: .6;
+    cursor: default;
+  }
+
+  .subscribe .subscribe-status:empty {
+    display: none;
+  }
+
+  .subscribe .subscribe-status.ok {
+    color: var(--primary-lightest);
+  }
+
+  .subscribe .subscribe-status.error {
+    color: #ff8a8a;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  @media screen and (max-width: 480px) {
+    .subscribe-form {
+      flex-direction: column;
+    }
+  }
+</style>
