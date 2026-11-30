@@ -14,6 +14,7 @@ const tags = posts.flatMap((post) => post.data.tags.map((tag) => tag.id));
 <Layout
   title={openGraph.blog.title || "Blog"}
   description={openGraph.blog.description}
+	ogImage="blog"
 	pagefindIgnore
 >
   <div class="layout-grid-left" slot="left">
