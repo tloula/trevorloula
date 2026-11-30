@@ -28,6 +28,7 @@ const { Content: About } = await render(about!);
 <Layout
 	title={openGraph.home.title || name}
 	description={openGraph.home.description}
+	ogImage="home"
 	pagefindIgnore
 >
 	<div class="layout-grid-left" slot="left">
