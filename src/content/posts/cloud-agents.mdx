@@ -37,11 +37,11 @@ Setup pain, flaky connections, and security worry added up to "not worth it."
 
 Then I switched to Claude Code in the cloud, where it just works. Each thread is its own cloud session with its own copy of the repo, so worktrees and test runs are Anthropic's problem instead of my PC's.
 
-The bigger change is the project system. A project has an orchestrator. I talk to the orchestrator, and it dispatches the work to full threads, not just sub-agents. It watches those threads, answers their questions, and passes information between them when one needs something another already figured out.
+The bigger change is the [project system](https://claude.com/blog/projects-redesigned). A project has a coordinator. I talk to the coordinator, and it dispatches the work to full threads, not just sub-agents. It watches those threads, answers their questions, and passes information between them when one needs something another already figured out.
 
-I run into the opposite of this all the time with other tools. I'll be in one thread and have to say "go ask the other thread how it handled this." It's annoying that I have to be the router. With a project, the orchestrator does that for me.
+I run into the opposite of this all the time with other tools. I'll be in one thread and have to say "go ask the other thread how it handled this." It's annoying that I have to be the router. With a project, the coordinator does that for me.
 
-To be fair, T3 Code's threads can now [launch other threads](https://github.com/pingdotgg/t3code/releases/tag/v0.1.0). But a parent spawning sub-threads isn't the same as one orchestrator watching every thread in the project. It's not something I knew I needed, but now I miss it whenever I don't have it.
+To be fair, T3 Code's threads can now [launch other threads](https://github.com/pingdotgg/t3code/releases/tag/v0.1.0). But a parent spawning sub-threads isn't the same as one coordinator watching every thread in the project. It's not something I knew I needed, but now I miss it whenever I don't have it.
 
 That's a higher level of abstraction than I would have been comfortable with before Opus 5.5. The latest models are good enough that it feels right. It fits nicely with Level 3 from my [Three Levels of Agentic Coding](/blog/agentic-coding-levels/) post, where you're not reading the code. And even when I do review, I'm mostly reading the PR, not opening a worktree in a diff viewer.
 
@@ -60,4 +60,4 @@ Now Duet messages me at 8 a.m. while I'm doing something else, tells me to go fi
 
 ## Where This Is Going
 
-Duet, then the orchestrator, then the threads. That stack feels like the right shape, and I'm looking forward to seeing how it helps as my projects grow. For now, moving my agents off my PC has made shipping software a lot more peaceful.
+Duet, then the coordinator, then the threads. That stack feels like the right shape, and I'm looking forward to seeing how it helps as my projects grow. For now, moving my agents off my PC has made shipping software a lot more peaceful.

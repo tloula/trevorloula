@@ -1,5 +1,5 @@
 /**
- * "I Moved My Agents to the Cloud": one orchestrator sends work to four threads,
+ * "I Moved My Agents to the Cloud": one coordinator sends work to four threads,
  * one thread asks it a question, it answers with what another thread learned,
  * and every thread ends with a PR.
  */
@@ -81,7 +81,7 @@ const orchestrator: HeroFactory = (ctx) => {
     ctx.lineWidth = 2.5; ctx.strokeStyle = PURPLE; ctx.stroke();
     ctx.textAlign = 'center';
     ctx.font = `24px ${MONO}`; ctx.fillStyle = PURPLE;
-    ctx.fillText('ORCHESTRATOR', W / 2, ORCH.y + 62);
+    ctx.fillText('COORDINATOR', W / 2, ORCH.y + 62);
     let cur = STATUS[0];
     for (const s of STATUS) if (t >= s.at) cur = s;
     const a = ease(seg(t, cur.at, .4));
