@@ -1,0 +1,63 @@
+---
+title: "I Moved My Agents to the Cloud"
+description: "Claude Code projects fixed my disk space, my CPU, and my remote setup."
+image: "../assets/cloud-agents.png"
+heroAnimation: project-orchestrator
+createdAt: 12-16-2026
+draft: false
+tags:
+  - ai
+  - productivity
+---
+
+Claude Code's cloud sandboxes have completely changed how I build my personal projects. Quick caveat up front: everything here is about personal projects. Work is a very different world.
+
+## How I Used to Work
+
+Before this, I ran everything locally in [T3 Code](https://github.com/pingdotgg/t3code), on top of Codex and Claude Code. T3 Code is a great app, and I'd still recommend it. My PC was the problem.
+
+I built it years ago, and I was being budget conscious. I did not plan for a world where 10 agents would be running on it at the same time, each one convinced it's the only thing on the machine. I bought enough resources for one of me. Not for the 10 of my agents.
+
+**Disk space.** Every thread gets its own git worktree, and every worktree gets its own copy of the repo and its own dependencies. A few busy days of parallel agents and my drive was full. Everyone running parallel agents seems to be hitting this right now.
+
+**CPU.** Agents love running tests. They run them before a change, after a change, and again just to be sure. With a handful of threads going, they were all running their test suites at the same time, and my CPU never got a break.
+
+## The Remote Setup I Tried First
+
+A lot of T3 Code users, Theo included, run their agents on their own physical machines, with Macs, Linux boxes, and servers sitting in the office, and connect to them over Tailscale so they can code from anywhere. I don't have a pile of extra machines lying around, so I went with a free Oracle Cloud VM. I shut it down pretty quickly:
+
+- **It was slow.** A free VM is wimpy. It could only handle one or two threads at a time, and even those were sluggish.
+- **Account flagging.** I didn't want my Codex and Claude accounts flagged for signing in from a cloud IP, so I routed the VM through my home network with Tailscale. That worked, but it was one more thing to set up.
+- **Security.** Every time a new Linux CVE came out, I remembered I was now responsible for a server that my agents use to reach a lot of my stuff. The agents run sandboxed, but they still have access to things I would never want hacked.
+- **It kept dropping the connection.** That could have been my setup, but it was the most annoying part day to day.
+
+Setup pain, flaky connections, and security worry added up to "not worth it."
+
+## Claude Code Projects
+
+Then I switched to Claude Code in the cloud, where it just works. Each thread is its own cloud session with its own copy of the repo, so worktrees and test runs are Anthropic's problem instead of my PC's.
+
+The bigger change is the project system. A project has an orchestrator. I talk to the orchestrator, and it dispatches the work to full threads, not just sub-agents. It watches those threads, answers their questions, and passes information between them when one needs something another already figured out.
+
+I run into the opposite of this all the time with other tools. I'll be in one thread and have to say "go ask the other thread how it handled this." It's annoying that I have to be the router. With a project, the orchestrator does that for me.
+
+To be fair, T3 Code's threads can now [launch other threads](https://github.com/pingdotgg/t3code/releases/tag/v0.1.0). But a parent spawning sub-threads isn't the same as one orchestrator watching every thread in the project. It's not something I knew I needed, but now I miss it whenever I don't have it.
+
+That's a higher level of abstraction than I would have been comfortable with before Opus 5.5. The latest models are good enough that it feels right. It fits nicely with Level 3 from my [Three Levels of Agentic Coding](/blog/agentic-coding-levels/) post, where you're not reading the code. And even when I do review, I'm mostly reading the PR, not opening a worktree in a diff viewer.
+
+A few other things I didn't expect:
+
+- **It hasn't hit my limits.** I assumed renting beefy cloud machines from Anthropic would wreck my usage limits. It hasn't. Yet.
+- **Artifacts are great for reviewing plans.** For larger features, the agent writes a markdown doc with a more detailed plan, I comment on it, and it addresses my comments. That's been a lot better than any other way I've found to review AI-generated plans.
+
+## Duet on Top
+
+Anthropic also launched Claude Duet, a proactive agent that watches what you're working on. It's been pretty good at noticing problems in my projects I hadn't thought to look at and suggesting fixes.
+
+The rough part is that it tells me about problems more than it fixes them. Some of that is the Duet and Claude Code integration still being early. But a lot of it is Opus. I have MCP servers for my projects so Claude can do pretty much everything in them, and when Opus built those servers, it sprinkled in guardrails I never asked for. At the time I let it slide. Hitting a guardrail just meant clicking a button in a UI, and I was already at my computer.
+
+Now Duet messages me at 8 a.m. while I'm doing something else, tells me to go fix something on my computer, and can't do it itself because of a guardrail that Anthropic's own model added months ago. So now Claude is stuck waiting on me all day because Claude didn't trust Claude. We're all still learning what agents should and shouldn't be allowed to do, and I need to go back and loosen some of those.
+
+## Where This Is Going
+
+Duet, then the orchestrator, then the threads. That stack feels like the right shape, and I'm looking forward to seeing how it helps as my projects grow. For now, moving my agents off my PC has made shipping software a lot more peaceful.
