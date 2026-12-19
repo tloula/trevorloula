@@ -76,7 +76,9 @@ Now I'm intentional about it. I tell my agents to write clear, concise PR descri
 
 All three flows have one thing in common: every single PR goes through `trevor-code-review` before I see it. It's a swarm of sub-agents that hill climb until there are no findings left. I wrote about how it works in [How My Agents Review Their Own Code](/blog/agentic-code-review/).
 
-That's also why I don't use AI review on the PR itself. By the time a PR opens, the review has already happened. I explained why in [AI PR Review Is Dumb](/blog/ai-pr-review/).
+That's also why I don't use AI review on the PR itself. As I wrote in [AI PR Review Is Dumb](/blog/ai-pr-review/), by the time a PR is created, the code should already be very thoroughly reviewed.
+
+That changes what other humans do with it too. Someone reviewing my PR should mostly be reading the description, which should call out everything important. They should barely need to look at the code. The same goes the other way: when I review someone else's PR, I want to see the intent. I'm not going crazy in the code anymore either.
 
 ## Test the Real Thing
 
