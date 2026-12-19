@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 
 import expressiveCode from 'astro-expressive-code';
 import mdx from '@astrojs/mdx';
+import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
 import spectre from './package/src';
 import clarityIntegration from './clarity';
@@ -22,15 +23,19 @@ for (const file of readdirSync('./src/content/posts')) {
 export default defineConfig({
   site: 'https://trevorloula.com',
   output: 'static',
-  integrations: [
-    expressiveCode({
-      themes: [spectreDark],
-    }),
-    mdx({
+  markdown: {
+    // The unified (remark/rehype) processor runs our rehype plugins; MDX inherits it.
+    processor: unified({
       rehypePlugins: [
         [rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] }],
       ],
     }),
+  },
+  integrations: [
+    expressiveCode({
+      themes: [spectreDark],
+    }),
+    mdx(),
     sitemap({
       // The newsletter confirmation page is only for people coming from MailerLite.
       filter: (page) => !page.endsWith('/subscribed/'),
