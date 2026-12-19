@@ -1,0 +1,87 @@
+---
+title: "How I Code with AI (December 2026)"
+description: "Three workflows, sized to the change. Every one ends in the same review loop."
+image: "../assets/how-i-code.png"
+heroAnimation: three-flows
+createdAt: 12-19-2026
+draft: false
+tags:
+  - ai
+  - productivity
+---
+
+Everyone uses agents differently, and there's no one right workflow. This is mine, as of December 2026.
+
+In [The Three Levels of Agentic Coding](/blog/agentic-coding-levels/), I said most production software belongs at Level 2: the agent writes the code, and you focus on what's hard to change. This post is what Level 2 looks like for me day to day.
+
+The goal is simple: hand off as much work to my agents as possible. I review their plans, they handle the implementation, the review, and opening the PR. I still review the PR at the end.
+
+How I work depends on the size of the change. I've got three flows.
+
+## Big Features: Design Doc First
+
+For a big feature, think potentially over 10,000 lines of code, we start with a proper design doc.
+
+First, the agent (or the engineer driving it) does a thorough investigation. It reads the source code, reference docs, internal docs, other teams' repos, and anything else it needs to understand the feature. Then it writes a comprehensive design doc.
+
+That doc is for agents, not humans. I let the agents go ham in there. For humans, there's a separate one-pager: short, concise, the overall picture, and the key things that need human attention or that we might want to discuss as a team. More on that in [Design Docs in the AI Era](/blog/design-docs/).
+
+Then I run my `trevor-code-review` skill on the agent design doc. That can easily mean hours of sub-agents going over the doc, refining it, and making sure everything in it is accurate. As models get better, I can see this step becoming unnecessary. For now, I find it very useful to have the agents figure out how everything works with absolute certainty, especially for complicated features that talk to third-party or external dependencies. If there are no external dependencies, it matters less.
+
+Once the review finishes, I read the executive overview and some of the details. If I'm happy with it and the team greenlights the one-pager, the design is locked in. Then we break it into implementation chunks and build one chunk at a time.
+
+Each chunk is its own PR, and it follows the same flow as a medium change, except there's no separate plan to discuss. I just point the agent at the phase of the master plan it's implementing.
+
+## Medium Changes: Plan, Build, Review
+
+Most of my work is a smaller feature that fits in one PR. For these, I skip the design doc and go straight to building.
+
+I tell the agent clearly what I want and anything it needs to be aware of. It's a normal prompt, nothing magic. And I tell it to run the plan by me before it implements anything.
+
+I don't bother with plan mode anymore. I agree with the people saying plan mode is dead. I just want the agent to show me its plan before it does anything. If the plan is complicated, I might have some sub-agents review it, but normally it's fine.
+
+Once I approve the plan, the agent implements it and runs `trevor-code-review`. I try not to look at the thread at all until it's fully implemented and fully reviewed. Then it opens a draft PR, and I review that.
+
+## How I Review the PR
+
+This is the Level 2 part. I skim the PR to make sure the overall shape of the code looks right, it's what I expected, and there's nothing dumb in it. Unfortunately, you still find some really dumb stuff sometimes, and you're left wondering what on earth you're looking at.
+
+I skim all the runtime logic. I'm not analyzing every LINQ query to make sure the logic is flawless. That's the agent's job. I pay attention to things that can't be changed, or are very hard to change later: the shape of the data in the database, and anything customer facing. As long as the internals work, they don't really matter.
+
+Sometimes I go back and forth with the agent. In many cases, it's good to go as is, and I mark the PR ready for the team to review.
+
+## Small Bugs: Swarms
+
+Small bug fixes are something swarms of agents are very good at.
+
+I start a session and give it a job, like reviewing production telemetry, finding any issues, and running them all by me. I ask for a table, and I'm specific about what I want in it:
+
+- What went wrong
+- Why it happened
+- The proposed fix
+
+No file names or internal details I don't care about, and no rambling. I just want a clear, concise overview of each problem and how to fix it.
+
+I often have questions, because agents still don't get everything right the first time, but they're getting much better. Once I'm happy, I approve, and the session spins up a swarm of sub-sessions, each handling one fix. Each one makes the change, runs `trevor-code-review`, and opens a draft PR.
+
+Then I look at each PR quickly, and I mostly read the description. I already approved the plan, so the PR is normally fine. I'll skim the code too, but these are usually small runtime changes where the exact code doesn't matter much.
+
+## PR Descriptions Matter Again
+
+PR descriptions have been a roller coaster for me. When I wrote code by hand, I put a lot of effort into them and kept them accurate. Then agents came along and started dumping everything into the description, and I stopped reading them because they weren't useful.
+
+Now I'm intentional about it. I tell my agents to write clear, concise PR descriptions that say what changed and why. No essay about how they validated it, and no list of file names. A good description is often enough for me to tell whether a PR is worth merging before I even look at the code.
+
+## Every PR Gets Reviewed
+
+All three flows have one thing in common: every single PR goes through `trevor-code-review` before I see it. It's a swarm of sub-agents that hill climb until there are no findings left. I wrote about how it works in [How My Agents Review Their Own Code](/blog/agentic-code-review/).
+
+That's also why I don't use AI review on the PR itself. By the time a PR opens, the review has already happened. I explained why in [AI PR Review Is Dumb](/blog/ai-pr-review/).
+
+## Test the Real Thing
+
+None of this replaces actual testing. Whatever unit tests the agent writes aren't enough. How you verify a change is specific to what you're building: maybe the agents can test it themselves, maybe you need to test some of it yourself, and that might take a while. Whatever it looks like for your repo, do it properly.
+
+The exception is the swarm of small fixes. I don't think it's necessary to go crazy validating those. If the unit tests are green and the change isn't touching anything major, it should be fine, as long as your codebase isn't brittle.
+
+That's how I code with AI right now. Ask me again in a few months and it'll probably look different.
