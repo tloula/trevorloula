@@ -1,5 +1,5 @@
 /**
- * "How I Code with AI": three flows sized to the change (big feature, medium
+ * "How I Code with Agents": three flows sized to the change (big feature, medium
  * change, small bugs). Each one waits on me once for a plan, builds, goes
  * through trevor-code-review until it has no findings, and ends in a draft PR
  * I skim before it's ready for the team.
