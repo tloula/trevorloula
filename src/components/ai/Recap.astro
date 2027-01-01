@@ -1,0 +1,30 @@
+---
+import Slide from './Slide.astro';
+const items = [
+  ['The model', 'predicts text. Labs make them in sizes: small, medium, large.'],
+  ['The harness', 'is the app around it: chat, memory, search, connections.'],
+  ['They mix and match', 'unless the harness is the lab\'s own app.'],
+  ['Tools make it an agent', 'and it\'s only as good as what you connect.'],
+  ['Every plan gives different usage', 'for what you pay. Hard to find, always changing.'],
+  ['Use it a lot?', 'Paying the lab directly is usually the best deal.'],
+];
+---
+<Slide slide={Astro.props.slide} label="The whole thing on one slide.">
+  <div class="ai-body no-tip">
+    <div class="a-up">
+      <div class="cs-kicker">If you remember one slide</div>
+      <h3 class="cs-h">The recap</h3>
+    </div>
+    <ol class="rc">
+      {items.map(([b, t], i) => (
+        <li class="ai-card a-up" style={`--d:${.5 + i * .45}s`}><span class="rc-n cs-mono">{i + 1}</span><span><b>{b}</b> {t}</span></li>
+      ))}
+    </ol>
+  </div>
+</Slide>
+<style>
+  .rc { margin: 0; padding: 0; list-style: none; flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 1.4cqw 2.4cqw; align-content: center; }
+  .rc li { display: flex; gap: 1.4cqw; align-items: center; padding: 1.4cqw 1.8cqw; font-size: 1.9cqw; color: #cfcfcf; line-height: 1.3; }
+  .rc b { color: #fff; }
+  .rc-n { flex-shrink: 0; width: 3cqw; height: 3cqw; display: grid; place-items: center; border: 1px solid var(--purple); color: var(--purple-light); font-size: 1.5cqw; }
+</style>

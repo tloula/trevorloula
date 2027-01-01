@@ -1,0 +1,37 @@
+---
+import Slide from './Slide.astro';
+---
+<Slide slide={Astro.props.slide} label="Estimated API-priced value of a $200/month plan used to its limits. Plans and limits change constantly." source='<a href="https://www.tokenpost.com/news/technology/27221">TokenPost usage test, Oct 2026</a>' tip="Training already happened. Serving you is cheap for them, and they want you to pick them and stay." tipDelay={5.2}>
+  <div class="ai-body">
+    <div class="a-up">
+      <div class="cs-kicker">What $200/month buys at API prices</div>
+      <h3 class="cs-h">Lab plans are heavily subsidized</h3>
+    </div>
+    <div class="sb">
+      <div class="sb-row a-up" style="--d:.5s">
+        <span class="sb-name">What you pay</span>
+        <span class="sb-track"><i class="a-grow-x sb-pay" style="width:1.7%;--d:.7s"></i></span>
+        <span class="cs-mono sb-v">$200</span>
+      </div>
+      <div class="sb-row a-up" style="--d:1.4s">
+        <span class="sb-name">OpenAI $200 plan</span>
+        <span class="sb-track"><i class="a-grow-x" style="width:17.8%;--d:1.6s"></i></span>
+        <span class="cs-mono sb-v">~$<span data-count="2084" data-delay="1600" data-dur="1200">2,084</span></span>
+      </div>
+      <div class="sb-row a-up" style="--d:2.4s">
+        <span class="sb-name">Anthropic $200 plan</span>
+        <span class="sb-track"><i class="a-grow-x" style="width:100%;--d:2.6s;--dur:2s"></i></span>
+        <span class="cs-mono sb-v cs-purple">~$<span data-count="11726" data-delay="2600" data-dur="2000">11,726</span></span>
+      </div>
+    </div>
+  </div>
+</Slide>
+<style>
+  .sb { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 2.6cqw; }
+  .sb-row { display: grid; grid-template-columns: 22cqw 1fr 13cqw; gap: 2cqw; align-items: center; }
+  .sb-name { font-size: 2.1cqw; }
+  .sb-track { height: 3.6cqw; background: #121212; border: 1px solid var(--line); }
+  .sb-track i { display: block; height: 100%; background: linear-gradient(90deg, var(--purple), var(--purple-light)); }
+  .sb-track .sb-pay { background: var(--green); }
+  .sb-v { font-size: 2.6cqw; font-weight: 700; text-align: right; }
+</style>

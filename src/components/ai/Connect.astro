@@ -1,0 +1,40 @@
+---
+import Slide from './Slide.astro';
+import Icon from '../Icon.astro';
+const things = [
+  { t: 'Email', i: 'mail' }, { t: 'Calendar', i: 'calendar' }, { t: 'Documents', i: 'file-text' },
+  { t: 'Photos', i: 'image' }, { t: 'Past chats', i: 'history' }, { t: 'Your apps', i: 'layout-grid' },
+];
+const pts = things.map((_, i) => {
+  const a = (i / things.length) * Math.PI * 2 - Math.PI / 2;
+  return { l: 50 + Math.cos(a) * 36, t: 50 + Math.sin(a) * 40 };
+});
+---
+<Slide slide={Astro.props.slide} label="Every connection is more context about you and one more thing it can do for you." tip="Pick one AI app and connect your email, calendar, and documents in its settings. Look for &quot;connectors&quot; or &quot;apps.&quot;" tipDelay={4.2}>
+  <div class="ai-body">
+    <div class="a-up">
+      <div class="cs-kicker">The big one</div>
+      <h3 class="cs-h">Only as powerful as what you connect</h3>
+    </div>
+    <div class="cn">
+      <div class="cn-hub a-pop" style="--d:.5s"><b>Your agent</b><span class="cs-muted">knows you, can act</span></div>
+      <svg class="cn-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+        {pts.map((p, i) => <line class="a-fade" style={`--d:${1 + i * .3}s`} x1="50" y1="50" x2={p.l} y2={p.t} />)}
+      </svg>
+      {things.map((x, i) => (
+        <div class="cn-item ai-card a-pop" style={`--d:${1.1 + i * .3}s;left:${pts[i].l}%;top:${pts[i].t}%`}>
+          <Icon type="lucide" name={x.i as any} width={24} height={24} viewBox="0 0 24 24" /><span>{x.t}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</Slide>
+<style>
+  .cn { position: relative; flex: 1; align-self: center; width: 70cqw; }
+  .cn-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cn-lines line { stroke: rgba(140,92,245,.55); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .cn-hub { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2; padding: 1.6cqw 2.4cqw; background: #0f0f0f; border: 2px solid var(--purple); display: flex; flex-direction: column; align-items: center; gap: .4cqw; font-size: 2.2cqw; }
+  .cn-hub span { font-size: 1.4cqw; }
+  .cn-item { position: absolute; translate: -50% -50%; z-index: 1; display: flex; align-items: center; gap: .8cqw; padding: .8cqw 1.3cqw; font-size: 1.7cqw; white-space: nowrap; }
+  .cn-item :global(svg) { width: 2.2cqw; height: 2.2cqw; color: var(--purple-light); }
+</style>

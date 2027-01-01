@@ -1,0 +1,49 @@
+---
+import Slide from './Slide.astro';
+const opts = [
+  { w: 'pie', p: 62 },
+  { w: 'turkey', p: 21 },
+  { w: 'casserole', p: 9 },
+  { w: 'jello', p: 3 },
+];
+---
+<Slide slide={Astro.props.slide} label="A model guesses the next word, adds it, and guesses again. Over and over." tip="On its own, a model only knows what it was trained on, up to a cutoff date. No web, no memory, no email." tipDelay={5.6}>
+  <div class="ai-body">
+    <div class="a-up">
+      <div class="cs-kicker">What a model actually is</div>
+      <h3 class="cs-h">A next-word predictor</h3>
+    </div>
+    <div class="nw">
+      <div class="nw-text ai-card a-fade" style="--d:.4s">
+        <span>For Thanksgiving, Grandma always makes her famous pumpkin</span>
+        <span class="nw-pick a-pop" style="--d:3.6s">pie</span><span class="nw-caret"></span>
+      </div>
+      <div class="nw-opts">
+        {opts.map((o, i) => (
+          <div class={`nw-opt a-up ${i === 0 ? 'nw-win' : ''}`} style={`--d:${1 + i * .35}s`}>
+            <span class="cs-mono">{o.w}</span>
+            <span class="nw-track"><i class="a-grow-x" style={`width:${o.p}%;--d:${1.2 + i * .35}s`}></i></span>
+            <span class="cs-mono cs-muted">{o.p}%</span>
+          </div>
+        ))}
+      </div>
+      <div class="nw-io a-up" style="--d:4.4s"><span class="cs-mono">text in</span><span class="nw-arrow">→</span><span class="nw-box cs-mono">model</span><span class="nw-arrow">→</span><span class="cs-mono">text out</span></div>
+    </div>
+  </div>
+</Slide>
+<style>
+  .nw { flex: 1; display: grid; grid-template-columns: 1.2fr 1fr; grid-template-rows: 1fr auto; gap: 2cqw 3cqw; align-items: center; }
+  .nw-text { padding: 2.4cqw; font-size: 2.6cqw; line-height: 1.35; }
+  .nw-pick { display: inline-block; color: var(--purple-light); font-weight: 700; margin-left: .5cqw; }
+  .nw-caret { display: inline-block; width: .3cqw; height: 2.6cqw; background: var(--purple-light); vertical-align: middle; margin-left: .3cqw; animation: nw-blink 1s steps(2) infinite; }
+  @keyframes nw-blink { 50% { opacity: 0; } }
+  .nw-opts { display: flex; flex-direction: column; gap: 1cqw; }
+  .nw-opt { display: grid; grid-template-columns: 11cqw 1fr 5cqw; gap: 1cqw; align-items: center; font-size: 1.9cqw; padding: .6cqw 1cqw; border: 1px solid transparent; }
+  .nw-win { border-color: var(--purple); background: rgba(140,92,245,.08); }
+  .nw-track { height: 1.2cqw; background: #161616; }
+  .nw-track i { display: block; height: 100%; background: var(--purple); }
+  .nw-opt:not(.nw-win) .nw-track i { background: #3a3a3a; }
+  .nw-io { grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; gap: 1.6cqw; font-size: 1.8cqw; color: #bdbdbd; }
+  .nw-box { border: 1px solid var(--purple); padding: .6cqw 1.6cqw; color: var(--purple-light); }
+  .nw-arrow { color: var(--muted); }
+</style>

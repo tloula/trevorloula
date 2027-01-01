@@ -1,0 +1,44 @@
+---
+import Slide from './Slide.astro';
+// Each turn, the harness sends the WHOLE conversation so far. The model keeps nothing between turns.
+const turns = [
+  ['You: Plan a 3-day Chicago trip'],
+  ['You: Plan a 3-day Chicago trip', 'AI: Day 1: Art Institute…', 'You: Make day 2 cheaper'],
+  ['You: Plan a 3-day Chicago trip', 'AI: Day 1: Art Institute…', 'You: Make day 2 cheaper', 'AI: Swapped dinner for…', 'You: Add a rainy day backup'],
+];
+---
+<Slide slide={Astro.props.slide} label="The model remembers nothing. Every time you hit send, the app sends the entire conversation again." tip="Long chats get slower and sloppier. New topic? Start a new chat." tipDelay={6}>
+  <div class="ai-body">
+    <div class="a-up">
+      <div class="cs-kicker">How a conversation actually works</div>
+      <h3 class="cs-h">It rereads everything, every time</h3>
+    </div>
+    <div class="mg">
+      {turns.map((msgs, i) => (
+        <div class="mg-row a-up" style={`--d:${.6 + i * 1.6}s`}>
+          <div class="mg-k cs-mono">Send #{i + 1}</div>
+          <div class="mg-pack">
+            {msgs.map((m, j) => (
+              <span class={`mg-msg ${j === msgs.length - 1 ? 'mg-new' : ''} ${m.startsWith('AI') ? 'mg-ai' : ''}`}>{m}</span>
+            ))}
+          </div>
+          <div class="mg-arrow">→</div>
+          <div class="mg-model cs-mono">model</div>
+          <div class="mg-forget cs-mono cs-muted a-fade" style={`--d:${1.4 + i * 1.6}s`}>forgets it all</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</Slide>
+<style>
+  .mg { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1.6cqw; }
+  .mg-row { display: grid; grid-template-columns: 8cqw 1fr 3cqw 9cqw 12cqw; gap: 1.2cqw; align-items: center; }
+  .mg-k { font-size: 1.3cqw; color: var(--purple-light); }
+  .mg-pack { display: flex; flex-wrap: wrap; gap: .5cqw; padding: .8cqw; border: 1px dashed var(--line); }
+  .mg-msg { font-size: 1.25cqw; padding: .4cqw .8cqw; background: #161616; border: 1px solid var(--line); color: #a8a8a8; white-space: nowrap; }
+  .mg-ai { color: #8fb3ff; }
+  .mg-new { border-color: var(--purple); color: #fff; }
+  .mg-arrow { color: var(--purple-light); font-size: 2cqw; text-align: center; }
+  .mg-model { border: 1px solid var(--purple); padding: .7cqw; text-align: center; font-size: 1.5cqw; color: var(--purple-light); }
+  .mg-forget { font-size: 1.3cqw; }
+</style>

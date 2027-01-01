@@ -1,0 +1,34 @@
+---
+import Slide from './Slide.astro';
+const stats = [
+  { n: 49, label: 'of US adults use AI chatbots', color: 'var(--purple-light)' },
+  { n: 24, label: 'use one every day', color: 'var(--purple-light)' },
+  { n: 18, label: 'feel very confident using them', color: 'var(--amber)' },
+];
+---
+<Slide slide={Astro.props.slide} label="About half of us use AI. Far fewer feel like we know what we're doing." source='<a href="https://www.pewresearch.org/short-reads/2026/12/18/what-we-learned-about-ai-in-2026/">Pew Research Center, Feb 2026 survey</a>' tip="It's normal to use it without knowing how it works. This talk fixes that." tipDelay={4.2}>
+  <div class="ai-body">
+    <div class="a-up">
+      <div class="cs-kicker">Americans and AI, 2026</div>
+      <h3 class="cs-h">Half of us use it</h3>
+    </div>
+    <div class="us-grid">
+      {stats.map((s, i) => (
+        <div class="us-stat ai-card a-up" style={`--d:${.5 + i * .9}s`}>
+          <div class="us-n cs-mono" style={`color:${s.color}`}><span data-count={s.n} data-delay={600 + i * 900} data-dur="1200">{s.n}</span>%</div>
+          <div class="us-bar"><i class="a-grow-x" style={`width:${s.n}%;background:${s.color};--d:${.7 + i * .9}s`}></i></div>
+          <div class="us-l">{s.label}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</Slide>
+<style>
+  .us-grid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5cqw; align-items: center; }
+  .us-grid > * { height: 100%; max-height: 24cqw; }
+  .us-stat { padding: 3cqw 2.4cqw; display: flex; flex-direction: column; gap: 1.6cqw; }
+  .us-n { font-size: 8cqw; font-weight: 700; line-height: 1; }
+  .us-bar { height: 1cqw; background: #1a1a1a; }
+  .us-bar i { display: block; height: 100%; }
+  .us-l { font-size: 2cqw; color: #cfcfcf; }
+</style>

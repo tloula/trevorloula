@@ -1,0 +1,51 @@
+---
+import Slide from './Slide.astro';
+const steps = [
+  { k: 'ask', t: '"Move my dentist appointment to next week and let them know."' },
+  { k: 'tool', t: 'Reads your calendar' },
+  { k: 'tool', t: 'Finds the dentist\'s email' },
+  { k: 'tool', t: 'Moves the event to Tue 3pm' },
+  { k: 'tool', t: 'Sends the email' },
+  { k: 'done', t: 'Done. Moved to Tuesday at 3pm and emailed the office.' },
+];
+---
+<Slide slide={Astro.props.slide} label="Give a model tools and let it decide when to use them. That loop is an agent." tip="A chatbot tells you how. An agent does it." tipDelay={5.6}>
+  <div class="ai-body">
+    <div class="a-up">
+      <div class="cs-kicker">Model + tools</div>
+      <h3 class="cs-h">That's an agent</h3>
+    </div>
+    <div class="ag">
+      <div class="ag-loop a-fade" style="--d:.5s">
+        <div class="ag-node ai-card">Think</div>
+        <div class="ag-arrow">→</div>
+        <div class="ag-node ai-card">Use a tool</div>
+        <div class="ag-arrow">→</div>
+        <div class="ag-node ai-card">Look at result</div>
+        <div class="ag-back cs-mono cs-muted">↺ repeat until done</div>
+      </div>
+      <div class="ag-log ai-card">
+        {steps.map((s, i) => (
+          <div class={`ag-row ag-${s.k} a-up`} style={`--d:${1 + i * .65}s`}>
+            <span class="ag-dot cs-mono">{s.k === 'ask' ? 'you' : s.k === 'done' ? '✓' : '⚙'}</span>
+            <span>{s.t}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</Slide>
+<style>
+  .ag { flex: 1; display: grid; grid-template-columns: 30cqw 1fr; gap: 3cqw; align-items: center; }
+  .ag-loop { display: flex; flex-direction: column; align-items: stretch; gap: .6cqw; text-align: center; }
+  .ag-node { padding: 1.2cqw; font-size: 2cqw; border-color: rgba(140,92,245,.6); }
+  .ag-arrow { color: var(--purple-light); font-size: 2cqw; rotate: 90deg; }
+  .ag-back { margin-top: 1cqw; font-size: 1.4cqw; }
+  .ag-log { padding: 1.6cqw 2cqw; display: flex; flex-direction: column; gap: 1cqw; }
+  .ag-row { display: flex; gap: 1.2cqw; align-items: baseline; font-size: 1.8cqw; }
+  .ag-dot { flex-shrink: 0; width: 4cqw; font-size: 1.3cqw; color: var(--purple-light); }
+  .ag-ask { color: #fff; font-weight: 600; }
+  .ag-tool { color: #bdbdbd; }
+  .ag-done .ag-dot { color: var(--green); }
+  .ag-done { color: var(--green); }
+</style>

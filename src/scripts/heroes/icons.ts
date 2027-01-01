@@ -1,5 +1,13 @@
 /** Icons each hero draws, as [iconify set, icon name, color]. Turned into data URIs at build time. */
 export const heroIcons: Record<string, Record<string, [string, string, string]>> = {
+  'model-harness': {
+    openai: ['simple-icons', 'openai', '#ffffff'],
+    anthropic: ['simple-icons', 'anthropic', '#d97757'],
+    gemini: ['simple-icons', 'googlegemini', '#8e75ff'],
+    spacex: ['simple-icons', 'spacex', '#ffffff'],
+    cal: ['lucide', 'calendar', '#a277ff'],
+    mail: ['lucide', 'mail', '#a277ff'],
+  },
   'backup-flow': {
     railway: ['simple-icons', 'railway', '#ffffff'],
     postgres: ['simple-icons', 'postgresql', '#e6e6e6'],
