@@ -6,11 +6,12 @@ const bars = [
   { y: '2027', name: 'Next up', v: '$1B+', h: 100, note: 'expected', next: true },
 ];
 ---
-<Slide slide={Astro.props.slide} label="Compute cost to train one top model, roughly. Salaries, data and failed attempts come on top." source='<a href="https://www.wired.com/story/openai-ceo-sam-altman-the-age-of-giant-ai-models-is-already-over/">Wired (2023)</a>, <a href="https://epoch.ai/blog/how-much-does-it-cost-to-train-frontier-ai-models">Epoch AI</a>' tip="The expensive part happens once. Answering your question afterward is cheap. (Remember that for later.)" tipDelay={4.4}>
+<Slide slide={Astro.props.slide} label="Compute cost to train one top model, roughly. Salaries, data and failed attempts come on top." source='<a href="https://ai.meta.com/blog/meta-llama-3/">Meta (Llama 3, 15T tokens)</a>, <a href="https://www.wired.com/story/openai-ceo-sam-altman-the-age-of-giant-ai-models-is-already-over/">Wired (2023)</a>, <a href="https://epoch.ai/blog/how-much-does-it-cost-to-train-frontier-ai-models">Epoch AI</a>' tip="The expensive part happens once. Answering your question afterward is cheap. (Remember that for later.)" tipDelay={4.4}>
   <div class="ai-body">
     <div class="a-up">
       <div class="cs-kicker">Training one model</div>
       <h3 class="cs-h">Ridiculously expensive</h3>
+      <p class="cs-p tc-sub a-up" style="--d:.3s">Fed basically all the text the labs can get: the web, books, code, papers. Thousands of lifetimes of reading.</p>
     </div>
     <div class="tc-chart">
       {bars.map((b, i) => (
@@ -25,6 +26,7 @@ const bars = [
   </div>
 </Slide>
 <style>
+  .tc-sub { margin-top: 1cqw; }
   .tc-chart { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5cqw; padding: 0 6cqw; align-items: end; }
   .tc-col { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: .8cqw; }
   .tc-v { font-size: 3cqw; font-weight: 700; color: var(--purple-light); }

@@ -58,7 +58,7 @@ China has strong labs too, like **DeepSeek**, **Alibaba** (Qwen), and **Moonshot
 
 ## Training Is Ridiculously Expensive
 
-Building a model is called **training**, and it takes tens of thousands of specialized chips running for months. OpenAI said GPT-4 cost more than $100 million in 2023. Recent top models are estimated at several hundred million each, and billion-dollar runs are expected this year.
+Building a model is called **training**. The labs feed it basically all the text they can get their hands on: the public web, books, code, and research papers. Meta said its Llama 3 models were trained on 15 trillion tokens back in 2024, which is thousands of lifetimes of nonstop reading, and it's only grown since. Crunching through all that takes tens of thousands of specialized chips running for months. OpenAI said GPT-4 cost more than $100 million in 2023. Recent top models are estimated at several hundred million each, and billion-dollar runs are expected this year.
 
 <TrainingCost slide={6} />
 
@@ -82,7 +82,7 @@ A model is a giant file that's really good at one thing: **predicting the next w
 
 On its own, it can't search the web, remember you, or read your email. It only knows what it was trained on, up to a cutoff date.
 
-It doesn't even remember your conversation. The model is completely ephemeral: every time you hit send, the app sends it the **entire conversation from the top**, and it reads the whole thing fresh before writing its reply. Then it forgets all of it again.
+It doesn't even remember your conversation. The model is completely ephemeral: every time you hit send, the app sends it the **entire conversation from the top**, and it reads the whole thing fresh before writing its reply. Then it forgets everything again.
 
 <Messages slide={10} />
 
