@@ -1,0 +1,46 @@
+---
+import Slide from './Slide.astro';
+const kids = [
+  { name: 'Large', sub: 'smart, pricier', s: 1 },
+  { name: 'Medium', sub: 'the everyday one', s: .82 },
+  { name: 'Small', sub: 'fast and cheap', s: .64 },
+];
+---
+<Slide slide={Astro.props.slide} label="Labs train one giant model, then use it to teach smaller, cheaper ones." source='<a href="https://arxiv.org/abs/2403.05530">Google, Gemini 1.5 report (Flash was distilled from Pro)</a>' tip="Smaller models are trained on the big one's answers, so they're surprisingly good for their size." tipDelay={4.2}>
+  <div class="ai-body">
+    <div class="a-up">
+      <div class="cs-kicker">One big model, many small ones</div>
+      <h3 class="cs-h">The big model is the teacher</h3>
+    </div>
+    <div class="ds">
+      <div class="ds-big ai-card a-pop" style="--d:.5s">
+        <div class="cs-mono cs-purple ds-k">TEACHER</div>
+        <b>The giant model</b>
+        <span class="cs-muted">the $500M one</span>
+      </div>
+      <svg class="ds-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+        {[18, 50, 82].map((y, i) => (
+          <path class="a-fade" style={`--d:${1.2 + i * .3}s`} d={`M0 50 C 50 50, 50 ${y}, 100 ${y}`} />
+        ))}
+      </svg>
+      <div class="ds-kids">
+        {kids.map((k, i) => (
+          <div class="ds-kid ai-card a-right" style={`--d:${1.8 + i * .35}s;width:${k.s * 100}%`}>
+            <b>{k.name}</b><span class="cs-muted">{k.sub}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</Slide>
+<style>
+  .ds { flex: 1; display: grid; grid-template-columns: 26cqw 14cqw 1fr; align-items: center; }
+  .ds-big { padding: 3cqw 2.4cqw; display: flex; flex-direction: column; gap: .8cqw; font-size: 2.4cqw; border-color: var(--purple); background: rgba(140,92,245,.08); }
+  .ds-big span { font-size: 1.6cqw; }
+  .ds-k { font-size: 1.3cqw; letter-spacing: .15em; }
+  .ds-lines { width: 100%; height: 100%; overflow: visible; }
+  .ds-lines path { fill: none; stroke: var(--purple); stroke-width: .8; vector-effect: non-scaling-stroke; }
+  .ds-kids { height: 100%; display: flex; flex-direction: column; justify-content: space-around; }
+  .ds-kid { display: flex; justify-content: space-between; align-items: center; padding: 1.4cqw 2cqw; font-size: 2cqw; }
+  .ds-kid span { font-size: 1.5cqw; }
+</style>

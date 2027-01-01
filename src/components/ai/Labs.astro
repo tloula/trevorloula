@@ -1,0 +1,54 @@
+---
+import Slide from './Slide.astro';
+import Icon from '../Icon.astro';
+const us = [
+  { name: 'OpenAI', app: 'ChatGPT', icon: 'openai', color: '#ffffff' },
+  { name: 'Anthropic', app: 'Claude', icon: 'anthropic', color: '#d97757' },
+  { name: 'Google', app: 'Gemini', icon: 'googlegemini', color: '#8e75ff' },
+  { name: 'SpaceX', app: 'Grok', icon: 'spacex', color: '#ffffff' },
+];
+const cn = [
+  { name: 'DeepSeek', app: 'DeepSeek', icon: 'deepseek', color: '#4d6bfe' },
+  { name: 'Alibaba', app: 'Qwen', icon: 'qwen', color: '#8b5cf6' },
+  { name: 'Moonshot', app: 'Kimi', icon: 'moonshotai', color: '#e8e8e8' },
+  { name: 'MiniMax', app: 'MiniMax', icon: 'minimax', color: '#ff4f64' },
+  { name: 'Zhipu', app: 'GLM', icon: null, color: '#e8e8e8' },
+];
+---
+<Slide slide={Astro.props.slide} label="The labs that build the models. US leaders up top, the fast-following Chinese labs below." source='<a href="https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks">Anthropic, Feb 2026</a>' tip="A Chinese lab's own app stores your chats on servers in China. Keep personal stuff out." tipDelay={5.2}>
+  <div class="ai-body">
+    <div class="a-up">
+      <div class="cs-kicker">Who makes the models</div>
+      <h3 class="cs-h">The labs</h3>
+    </div>
+    <div class="lb-row">
+      <div class="lb-tag cs-mono a-fade" style="--d:.4s">US</div>
+      {us.map((l, i) => (
+        <div class="lb ai-card a-pop" style={`--d:${.6 + i * .25}s`}>
+          <span class="lb-i ai-logo" style={`color:${l.color}`}><Icon type="simple-icons" name={l.icon as any} width={24} height={24} viewBox="0 0 24 24" /></span>
+          <b>{l.name}</b><span class="cs-muted">{l.app}</span>
+        </div>
+      ))}
+    </div>
+    <div class="lb-row lb-cn">
+      <div class="lb-tag cs-mono a-fade" style="--d:1.8s">China</div>
+      {cn.map((l, i) => (
+        <div class="lb ai-card a-pop" style={`--d:${2 + i * .22}s`}>
+          <span class="lb-i ai-logo" style={`color:${l.color}`}>{l.icon ? <Icon type="simple-icons" name={l.icon as any} width={24} height={24} viewBox="0 0 24 24" /> : <span class="lb-txt cs-mono">GLM</span>}</span>
+          <b>{l.name}</b><span class="cs-muted">{l.app}</span>
+        </div>
+      ))}
+    </div>
+    <p class="lb-note cs-p a-up" style="--d:3.6s"><span class="cs-amber">Note:</span> US labs caught several Chinese labs training on answers pulled from US models, using ~24,000 fake accounts.</p>
+  </div>
+</Slide>
+<style>
+  .lb-row { display: grid; grid-template-columns: 8cqw repeat(5, 1fr); gap: 1.4cqw; align-items: stretch; }
+  .lb-tag { align-self: center; font-size: 1.5cqw; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+  .lb { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5cqw; padding: 1.6cqw 1cqw; font-size: 1.7cqw; }
+  .lb span.cs-muted { font-size: 1.4cqw; }
+  .lb-i { width: 4.4cqw; height: 4.4cqw; display: grid; place-items: center; margin-bottom: .4cqw; }
+  .lb-txt { font-size: 2cqw; font-weight: 700; }
+  .lb-cn .lb { opacity: .92; }
+  .lb-note { font-size: 1.7cqw; }
+</style>

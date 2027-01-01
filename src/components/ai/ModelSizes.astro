@@ -1,0 +1,41 @@
+---
+import Slide from './Slide.astro';
+const models = [
+  { name: 'Haiku', size: 'small', in: 0.10, out: 0.50 },
+  { name: 'Sonnet', size: 'medium', in: 2, out: 10 },
+  { name: 'Opus', size: 'large', in: 4, out: 20 },
+  { name: 'Fable', size: 'biggest', in: 8, out: 40 },
+];
+const fmt = (n: number) => (n < 1 ? `$${n.toFixed(2)}` : `$${n}`);
+---
+<Slide slide={Astro.props.slide} label="What Anthropic charges developers per million tokens (about 750,000 words) for its current models." source='<a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic API pricing</a>' tip="Paid plans usually unlock the bigger models. Free tiers are still pretty good. For hard stuff, pick the biggest one you have." tipDelay={4.4}>
+  <div class="ai-body">
+    <div class="a-up">
+      <div class="cs-kicker">Model sizes · Anthropic's lineup</div>
+      <h3 class="cs-h">Big, medium, small</h3>
+    </div>
+    <div class="ms">
+      <div class="ms-head cs-mono cs-muted"><span></span><span>cost per million tokens</span><span>read</span><span>write</span></div>
+      {models.map((m, i) => (
+        <div class="ms-row a-up" style={`--d:${.5 + i * .5}s`}>
+          <div class="ms-name"><b>{m.name}</b><span class="cs-muted">{m.size}</span></div>
+          <div class="ms-track"><i class="a-grow-x" style={`width:${Math.max(1.2, (m.out / 40) * 100)}%;--d:${.7 + i * .5}s`}></i></div>
+          <div class="cs-mono ms-p cs-muted">{fmt(m.in)}</div>
+          <div class="cs-mono ms-p">{fmt(m.out)}</div>
+        </div>
+      ))}
+    </div>
+    <p class="cs-p a-up" style="--d:3s">Same words, <b class="cs-purple">80x</b> the price from smallest to biggest. Bigger is smarter, slower, and pricier.</p>
+  </div>
+</Slide>
+<style>
+  .ms { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1.3cqw; }
+  .ms-head, .ms-row { display: grid; grid-template-columns: 17cqw 1fr 8cqw 8cqw; gap: 2cqw; align-items: center; }
+  .ms-head { font-size: 1.2cqw; text-transform: uppercase; letter-spacing: .1em; }
+  .ms-head span:nth-child(n+3) { text-align: right; }
+  .ms-name { display: flex; align-items: baseline; gap: 1cqw; font-size: 2.4cqw; }
+  .ms-name span { font-size: 1.4cqw; }
+  .ms-track { height: 2.6cqw; background: #141414; border: 1px solid var(--line); }
+  .ms-track i { display: block; height: 100%; background: linear-gradient(90deg, var(--purple), var(--purple-light)); }
+  .ms-p { font-size: 2cqw; text-align: right; }
+</style>

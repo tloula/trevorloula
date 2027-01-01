@@ -1,0 +1,70 @@
+---
+import Slide from './Slide.astro';
+import Icon from '../Icon.astro';
+// Harnesses on the left, models on the right. links = model indexes.
+const harnesses = [
+  { name: 'ChatGPT', icon: 'openai', color: '#fff', links: [0], lab: true },
+  { name: 'Claude', icon: 'claude', color: '#d97757', links: [1], lab: true },
+  { name: 'Gemini', icon: 'googlegemini', color: '#8e75ff', links: [2], lab: true },
+  { name: 'Microsoft 365 Copilot', icon: 'microsoft', color: '#e8e8e8', links: [0, 1] },
+  { name: 'GitHub Copilot', icon: 'githubcopilot', color: '#e8e8e8', links: [0, 1, 2] },
+  { name: 'Perplexity', icon: 'perplexity', color: '#20b8cd', links: [0, 1, 2] },
+];
+const models = [
+  { name: 'OpenAI models', icon: 'openai', color: '#fff' },
+  { name: 'Anthropic models', icon: 'anthropic', color: '#d97757' },
+  { name: 'Google models', icon: 'googlegemini', color: '#8e75ff' },
+];
+const hy = (i: number) => 8 + i * 16.8; // percent centers, shared with the SVG
+const my = (i: number) => 18 + i * 32;
+---
+<Slide slide={Astro.props.slide} label="The labs' own apps use their own models. Other harnesses mix and match." tip="If your app has a model picker (usually a dropdown by the text box), it's worth knowing what you're talking to." tipDelay={5}>
+  <div class="ai-body">
+    <div class="a-up">
+      <div class="cs-kicker">Harness → model</div>
+      <h3 class="cs-h">Mix and match</h3>
+    </div>
+    <div class="mm">
+      <div class="mm-col">
+        <div class="mm-h cs-mono cs-muted">HARNESS (the app)</div>
+        {harnesses.map((h, i) => (
+          <div class={`mm-item ai-card a-left ${h.lab ? '' : 'mm-3p'}`} style={`--d:${.4 + i * .25}s;top:${hy(i)}%`}>
+            <span class="mm-i ai-logo" style={`color:${h.color}`}><Icon type="simple-icons" name={h.icon as any} width={24} height={24} viewBox="0 0 24 24" /></span>
+            <span>{h.name}</span>
+            {h.lab && <span class="mm-tag cs-mono">lab's own</span>}
+          </div>
+        ))}
+      </div>
+      <svg class="mm-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+        {harnesses.flatMap((h, i) => h.links.map((m) => (
+          <path class={`a-fade ${h.lab ? 'own' : 'mix'}`} style={`--d:${(h.lab ? 2.2 : 3.2) + i * .2}s`} d={`M0 ${hy(i)} C 50 ${hy(i)}, 50 ${my(m)}, 100 ${my(m)}`} />
+        )))}
+      </svg>
+      <div class="mm-col mm-models">
+        <div class="mm-h cs-mono cs-muted">MODELS</div>
+        {models.map((m, i) => (
+          <div class="mm-item mm-model ai-card a-right" style={`--d:${1.6 + i * .25}s;top:${my(i)}%`}>
+            <span class="mm-i ai-logo" style={`color:${m.color}`}><Icon type="simple-icons" name={m.icon as any} width={24} height={24} viewBox="0 0 24 24" /></span>
+            <span>{m.name}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</Slide>
+<style>
+  .mm { position: relative; flex: 1; display: grid; grid-template-columns: 34cqw 1fr 28cqw; margin-top: 1.5cqw; }
+  .mm-col { position: relative; }
+  .mm-h { position: absolute; top: -2.6cqw; font-size: 1.2cqw; letter-spacing: .1em; }
+  .mm-item { position: absolute; left: 0; right: 0; translate: 0 -50%; display: flex; align-items: center; gap: 1cqw; padding: .6cqw 1.2cqw; font-size: 1.7cqw; }
+  .play .mm-item.a-left, .play .mm-item.a-right { animation-name: mm-in; }
+  @keyframes mm-in { from { opacity: 0; } to { opacity: 1; } }
+  .mm-model { padding: 1.4cqw; font-size: 2cqw; border-color: rgba(140,92,245,.6); }
+  .mm-i { width: 2.4cqw; height: 2.4cqw; flex-shrink: 0; }
+  .mm-tag { margin-left: auto; font-size: 1.1cqw; color: var(--muted); border: 1px solid var(--line); padding: .2cqw .6cqw; }
+  .mm-3p { border-color: rgba(255,176,32,.5); }
+  .mm-lines { width: 100%; height: 100%; overflow: visible; }
+  .mm-lines path { fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .mm-lines .own { stroke: #5a5a5a; }
+  .mm-lines .mix { stroke: var(--amber); }
+</style>

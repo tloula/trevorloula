@@ -1,0 +1,48 @@
+---
+import Slide from './Slide.astro';
+import Icon from '../Icon.astro';
+const parts = [
+  { t: 'Chat window', i: 'message-square' },
+  { t: 'Memory of you', i: 'brain' },
+  { t: 'Web search', i: 'globe' },
+  { t: 'Your files', i: 'file-text' },
+  { t: 'Connections', i: 'plug' },
+  { t: 'Hidden instructions', i: 'scroll-text' },
+];
+---
+<Slide slide={Astro.props.slide} label="The harness is the app wrapped around the model. It decides what the model sees and what it can do." tip="For anything recent, check that the app actually searched the web. Otherwise it's answering from memory." tipDelay={4.6}>
+  <div class="ai-body">
+    <div class="a-up">
+      <div class="cs-kicker">Model vs harness</div>
+      <h3 class="cs-h">The harness wraps the model</h3>
+    </div>
+    <div class="hn">
+      <div class="hn-ring a-fade" style="--d:1.2s">
+        <div class="hn-label cs-mono">HARNESS · e.g. ChatGPT, Claude, Copilot</div>
+        {parts.map((p, i) => (
+          <div class={`hn-part hn-p${i} ai-card a-pop`} style={`--d:${1.5 + i * .3}s`}>
+            <Icon type="lucide" name={p.i as any} width={24} height={24} viewBox="0 0 24 24" />
+            <span>{p.t}</span>
+          </div>
+        ))}
+      </div>
+      <div class="hn-model a-pop" style="--d:.5s">
+        <div class="cs-mono cs-purple hn-k">MODEL</div>
+        <b>GPT, Claude, Gemini…</b>
+        <span class="cs-muted">text in, text out</span>
+      </div>
+    </div>
+  </div>
+</Slide>
+<style>
+  .hn { position: relative; flex: 1; display: grid; place-items: center; }
+  .hn-ring { position: absolute; inset: 0; border: 1px dashed rgba(140,92,245,.6); background: rgba(140,92,245,.04); }
+  .hn-label { position: absolute; top: 1cqw; left: 1.4cqw; font-size: 1.3cqw; letter-spacing: .1em; color: var(--purple-light); }
+  .hn-part { position: absolute; display: flex; align-items: center; gap: .9cqw; padding: .9cqw 1.4cqw; font-size: 1.7cqw; }
+  .hn-part :global(svg) { width: 2.2cqw; height: 2.2cqw; color: var(--purple-light); flex-shrink: 0; }
+  .hn-p0 { left: 4%; top: 22%; } .hn-p1 { left: 4%; top: 48%; } .hn-p2 { left: 4%; top: 74%; }
+  .hn-p3 { right: 4%; top: 22%; } .hn-p4 { right: 4%; top: 48%; } .hn-p5 { right: 4%; top: 74%; }
+  .hn-model { position: relative; z-index: 1; width: 30cqw; padding: 2.4cqw; text-align: center; display: flex; flex-direction: column; gap: .7cqw; background: #0f0f0f; border: 2px solid var(--purple); font-size: 2.3cqw; }
+  .hn-model span { font-size: 1.6cqw; }
+  .hn-k { font-size: 1.3cqw; letter-spacing: .15em; }
+</style>

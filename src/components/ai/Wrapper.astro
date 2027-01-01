@@ -1,0 +1,47 @@
+---
+import Slide from './Slide.astro';
+import Icon from '../Icon.astro';
+---
+<Slide slide={Astro.props.slide} label="Wrappers buy the same models at full API price, so the same $20 buys you less." tip="Use AI a lot? Paying the lab directly usually gets you the most. A wrapper is worth it when it's built into stuff you already use." tipDelay={4.6}>
+  <div class="ai-body">
+    <div class="a-up">
+      <div class="cs-kicker">Same $20, different deal</div>
+      <h3 class="cs-h">Lab plans vs wrappers</h3>
+    </div>
+    <div class="wr">
+      <div class="wr-card ai-card a-left" style="--d:.5s">
+        <div class="cs-mono cs-purple wr-k">PAY THE LAB</div>
+        <div class="wr-logos">
+          <span class="ai-logo"><Icon type="simple-icons" name="openai" width={24} height={24} viewBox="0 0 24 24" /></span>
+          <span class="ai-logo" style="color:#d97757"><Icon type="simple-icons" name="anthropic" width={24} height={24} viewBox="0 0 24 24" /></span>
+          <span class="ai-logo" style="color:#8e75ff"><Icon type="simple-icons" name="googlegemini" width={24} height={24} viewBox="0 0 24 24" /></span>
+        </div>
+        <p>They own the model. Serving you costs them very little.</p>
+        <div class="wr-meter"><i class="a-grow-x" style="width:92%;--d:1.2s"></i></div>
+        <div class="cs-mono cs-muted wr-m">usage you get</div>
+      </div>
+      <div class="wr-card ai-card a-right" style="--d:1s">
+        <div class="cs-mono cs-amber wr-k">PAY A WRAPPER</div>
+        <div class="wr-logos">
+          <span class="ai-logo" style="color:#20b8cd"><Icon type="simple-icons" name="perplexity" width={24} height={24} viewBox="0 0 24 24" /></span>
+        </div>
+        <p>Rents models at full API price. Every answer costs them real money.</p>
+        <div class="wr-meter wr-low"><i class="a-grow-x" style="width:22%;--d:1.8s"></i></div>
+        <div class="cs-mono cs-muted wr-m">usage you get</div>
+      </div>
+    </div>
+    <p class="cs-p a-up" style="--d:2.8s">How much usage each plan really gives? Mostly unpublished, and it changes all the time. Perplexity just says <span class="cs-mono">"average use"</span>.</p>
+  </div>
+</Slide>
+<style>
+  .wr { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; }
+  .wr-card { padding: 2cqw 2.4cqw; display: flex; flex-direction: column; gap: 1cqw; }
+  .wr-k { font-size: 1.4cqw; letter-spacing: .12em; }
+  .wr-logos { display: flex; gap: 1.2cqw; }
+  .wr-logos span { width: 3.2cqw; height: 3.2cqw; }
+  .wr-card p { margin: 0; font-size: 1.8cqw; color: #cfcfcf; }
+  .wr-meter { height: 1.8cqw; background: #141414; border: 1px solid var(--line); margin-top: auto; }
+  .wr-meter i { display: block; height: 100%; background: var(--purple); }
+  .wr-low i { background: var(--amber); }
+  .wr-m { font-size: 1.2cqw; }
+</style>

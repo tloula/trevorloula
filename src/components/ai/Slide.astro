@@ -1,0 +1,23 @@
+---
+/** Scene for the AI basics deck: same animated 16:9 stage, with its own deck link and a "what this means for you" footer. */
+import Scene from '../cyber/Scene.astro';
+interface Props { slide?: number; label?: string; source?: string; tip?: string; tipDelay?: number; }
+const { slide, label, source, tip, tipDelay = 4 } = Astro.props;
+---
+<Scene slide={slide} label={label} source={source} deck="ai-basics-2027">
+  <slot />
+  {tip && (
+    <div class="ai-tip a-up" style={`--d:${tipDelay}s`}>
+      <span class="ai-tip-k cs-mono">For you</span>
+      <span set:html={tip} />
+    </div>
+  )}
+</Scene>
+<style is:global>
+  .ai-tip { position: absolute; left: 5cqw; right: 5cqw; bottom: 3cqw; display: flex; align-items: center; gap: 1.4cqw; background: rgba(140,92,245,.1); border: 1px solid rgba(140,92,245,.5); padding: 1cqw 1.6cqw; font-size: 1.7cqw; color: #e8e8e8; }
+  .ai-tip-k { flex-shrink: 0; font-size: 1.2cqw; letter-spacing: .12em; text-transform: uppercase; color: var(--purple-light); }
+  .ai-body { position: absolute; inset: 0; padding: 4cqw 5cqw 9.5cqw; display: flex; flex-direction: column; gap: 2.4cqw; }
+  .ai-body.no-tip { padding-bottom: 4cqw; }
+  .ai-card { background: var(--card); border: 1px solid var(--line); }
+  .ai-logo svg { display: block; width: 100%; height: 100%; }
+</style>

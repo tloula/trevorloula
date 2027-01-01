@@ -1,0 +1,166 @@
+---
+import '../../styles/reset.css';
+import '../../styles/globals.css';
+import TitleCard from '../../components/cyber/TitleCard.astro';
+import Usage from '../../components/ai/Usage.astro';
+import Timeline from '../../components/ai/Timeline.astro';
+import Better from '../../components/ai/Better.astro';
+import Labs from '../../components/ai/Labs.astro';
+import TrainingCost from '../../components/ai/TrainingCost.astro';
+import Distill from '../../components/ai/Distill.astro';
+import ModelSizes from '../../components/ai/ModelSizes.astro';
+import NextWord from '../../components/ai/NextWord.astro';
+import Harness from '../../components/ai/Harness.astro';
+import MixMatch from '../../components/ai/MixMatch.astro';
+import Agent from '../../components/ai/Agent.astro';
+import Connect from '../../components/ai/Connect.astro';
+import Subsidy from '../../components/ai/Subsidy.astro';
+import Wrapper from '../../components/ai/Wrapper.astro';
+import Recap from '../../components/ai/Recap.astro';
+
+// Speaker notes, one per slide, in order.
+const notes = [
+  'You have all used ChatGPT or Copilot. The goal: understand what is underneath, and why some $20 plans give you way more than others. One idea to hold onto: the model and the app are different things.',
+  'About half of adults use chatbots, a quarter daily. Only 18% feel very confident. So most people use it without really knowing how it works. Totally normal.',
+  'Quick history. Nov 2022 ChatGPT, just a chatbot. 2023-24 chat with your documents. 2025 agents that actually do things. 2026 agents connected to email, calendar, everything. Most people still only use the chat part.',
+  'And it keeps getting better, super fast. Both of these are games Theo had AI build. Left is about seven months ago, right is December. If you tried it a while back and weren\'t impressed, try again.',
+  'The labs build the models. OpenAI and Anthropic lead. Google and SpaceX (Grok, used to be xAI) are catching up fast. Gemini 4 Neon was everyone\'s favorite for a while, Grok 5 just went into beta. Chinese labs are strong and cheap, but US labs caught them training on answers from US models. And their own apps store your chats in China.',
+  'Training a model is ridiculously expensive. GPT-4 was over $100 million in 2023. Top models now are several hundred million. Billion-dollar runs are expected this year. Remember: that cost happens once.',
+  'They train one giant model, then use it to teach smaller cheaper ones. That is why the small models are surprisingly good.',
+  'So every lab sells sizes. Anthropic: Haiku, Sonnet, Opus, Fable. Biggest is 80x the price of the smallest. Paid plans unlock the bigger ones, but free tiers are still pretty good. For hard stuff, pick the biggest one you have.',
+  'What a model actually is: a next-word predictor. It guesses the next word, adds it, guesses again. On its own it cannot search, remember you, or read your email. Text in, text out.',
+  'Everything else is the harness: the app around the model. Chat window, memory, web search, files, connections, hidden instructions. ChatGPT, Claude, Copilot are harnesses. For anything recent, check it actually searched.',
+  'The labs\' own apps use their own models. Copilot, GitHub Copilot, Perplexity mix and match. Same model can feel totally different in a different harness. Look for the model picker.',
+  'Give the model tools and let it decide when to use them: that is an agent. It thinks, uses a tool, looks at the result, repeats until done. A chatbot tells you how. An agent does it.',
+  'The big one: an agent is only as powerful as what you connect it to. Connections are context too: it knows who you are. Stick with one app so its memory builds. I try to connect mine to everything.',
+  'Why plans are a steal: training already happened, answering you is cheap. They make money selling to businesses through the API. One test: the $200 Anthropic plan covered about $11,700 of API usage in a month.',
+  'Wrappers like Perplexity rent the same models at full price, so the same $20 gets you less. Worth it if it is built into stuff you use, like Copilot in Outlook. And the usage numbers are mostly unpublished and change constantly. Me: I pay for Anthropic, mainly for the limits and the cloud agents.',
+  'Recap. Model vs harness. Mix and match unless it is the lab\'s app. Tools make agents, connect them. Plans differ and it is hard to compare. Use it a lot? Pay the lab.',
+  'Questions? Happy to help anyone pick an app or get it connected to their calendar after this.',
+];
+---
+<!DOCTYPE html>
+<html lang="en" data-deck>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>Trevor Loula | AI for Normal People (slides)</title>
+</head>
+<body>
+  <main class="deck">
+    <div class="slides">
+      <section class="slide"><TitleCard kicker="ai-basics --year 2027" title="AI for normal people" sub="Models, harnesses, agents, and why some $20 plans give you way more." /></section>
+      <section class="slide"><Usage /></section>
+      <section class="slide"><Timeline /></section>
+      <section class="slide"><Better /></section>
+      <section class="slide"><Labs /></section>
+      <section class="slide"><TrainingCost /></section>
+      <section class="slide"><Distill /></section>
+      <section class="slide"><ModelSizes /></section>
+      <section class="slide"><NextWord /></section>
+      <section class="slide"><Harness /></section>
+      <section class="slide"><MixMatch /></section>
+      <section class="slide"><Agent /></section>
+      <section class="slide"><Connect /></section>
+      <section class="slide"><Subsidy /></section>
+      <section class="slide"><Wrapper /></section>
+      <section class="slide"><Recap /></section>
+      <section class="slide"><TitleCard kicker="exit 0" title="That's it. Questions?" sub="Now go connect your calendar. I'll wait." /></section>
+    </div>
+    <aside class="notes" hidden>
+      <div class="notes-count cs-mono"></div>
+      <p class="notes-text"></p>
+    </aside>
+    <div class="progress"><i></i></div>
+    <div class="hint">← → to navigate · R replay · N notes · F fullscreen</div>
+  </main>
+  <script type="application/json" id="deck-notes" set:html={JSON.stringify(notes)} />
+</body>
+</html>
+
+<script>
+  import { playScene, resetScene } from '../../scripts/cyber-scene';
+
+  const slides = Array.from(document.querySelectorAll<HTMLElement>('.slide'));
+  const notes: string[] = JSON.parse(document.getElementById('deck-notes')!.textContent || '[]');
+  const notesEl = document.querySelector<HTMLElement>('.notes')!;
+  const bar = document.querySelector<HTMLElement>('.progress i')!;
+  let idx = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+
+  function sceneOf(i: number) {
+    return slides[i].querySelector<HTMLElement>('[data-scene]')!;
+  }
+
+  function show(i: number, force = false) {
+    const next = Math.min(slides.length - 1, Math.max(0, i));
+    // At the first/last slide, don't replay the same slide on "next"/"back"
+    if (next === idx && !force) return;
+    idx = next;
+    slides.forEach((s, n) => {
+      s.classList.toggle('active', n === idx);
+      if (n !== idx) resetScene(sceneOf(n));
+    });
+    playScene(sceneOf(idx));
+    bar.style.width = `${((idx + 1) / slides.length) * 100}%`;
+    notesEl.querySelector('.notes-count')!.textContent = `${idx + 1} / ${slides.length}`;
+    notesEl.querySelector('.notes-text')!.textContent = notes[idx] ?? '';
+    try {
+      history.replaceState(null, '', `#${idx + 1}`);
+    } catch {
+      // Sandboxed previews (e.g. srcdoc iframes) don't allow URL changes
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Enter':
+        e.preventDefault(); show(idx + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace':
+        e.preventDefault(); show(idx - 1); break;
+      case 'Home': show(0); break;
+      case 'End': show(slides.length - 1); break;
+      case 'r': case 'R': playScene(sceneOf(idx)); break;
+      case 'n': case 'N': notesEl.hidden = !notesEl.hidden; break;
+      case 'f': case 'F':
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen?.();
+        break;
+    }
+  });
+
+  document.querySelector('.slides')!.addEventListener('click', (e) => {
+    const x = (e as MouseEvent).clientX;
+    show(x < window.innerWidth / 3 ? idx - 1 : idx + 1);
+  });
+
+  // Swipe on phones/tablets
+  let touchX = 0;
+  document.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) show(dx < 0 ? idx + 1 : idx - 1);
+  });
+
+  show(idx, true);
+</script>
+
+<style is:global>
+  html, body { height: 100%; background: #000; color: #e8e8e8; font-family: 'Geist', sans-serif; overflow: hidden; }
+  .deck { height: 100vh; height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; max-width: none; gap: 0; }
+  .slides { position: relative; width: min(100vw, calc(100dvh * 16 / 9)); aspect-ratio: 16 / 9; cursor: pointer; }
+  .slide { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+  .slide.active { opacity: 1; pointer-events: auto; }
+  .slide .cyber-scene { margin: 0; height: 100%; }
+  .slide .cs-stage { height: 100%; border: none; background: #000; }
+  .slide .cs-caption { display: none; }
+  .notes { position: fixed; left: 1rem; right: 1rem; bottom: 1.5rem; max-width: 60rem; margin: 0 auto; background: rgba(15,15,15,.95); border: 1px solid #2a2a2a; padding: .9rem 1.2rem; font-size: 1.05rem; line-height: 1.5; z-index: 5; }
+  .notes p { margin: .3rem 0 0; }
+  .notes-count { color: #a277ff; font-family: 'Geist Mono', monospace; font-size: .8rem; }
+  .progress { position: fixed; left: 0; right: 0; bottom: 0; height: 3px; background: #111; }
+  .progress i { display: block; height: 100%; width: 0; background: #8c5cf5; transition: width .3s ease; }
+  .hint { position: fixed; top: .6rem; right: .9rem; font-size: .75rem; color: #555; font-family: 'Geist Mono', monospace; }
+  @media (hover: none) { .hint { display: none; } }
+</style>

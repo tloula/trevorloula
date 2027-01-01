@@ -1,0 +1,35 @@
+---
+import Slide from './Slide.astro';
+const bars = [
+  { y: '2023', name: 'GPT-4', v: '$100M+', h: 20, note: "OpenAI's CEO" },
+  { y: '2025–26', name: 'Top models', v: '~$500M', h: 50, note: 'Epoch AI estimate' },
+  { y: '2027', name: 'Next up', v: '$1B+', h: 100, note: 'expected', next: true },
+];
+---
+<Slide slide={Astro.props.slide} label="Compute cost to train one top model, roughly. Salaries, data and failed attempts come on top." source='<a href="https://www.wired.com/story/openai-ceo-sam-altman-the-age-of-giant-ai-models-is-already-over/">Wired (2023)</a>, <a href="https://epoch.ai/blog/how-much-does-it-cost-to-train-frontier-ai-models">Epoch AI</a>' tip="The expensive part happens once. Answering your question afterward is cheap. (Remember that for later.)" tipDelay={4.4}>
+  <div class="ai-body">
+    <div class="a-up">
+      <div class="cs-kicker">Training one model</div>
+      <h3 class="cs-h">Ridiculously expensive</h3>
+    </div>
+    <div class="tc-chart">
+      {bars.map((b, i) => (
+        <div class="tc-col">
+          <div class="tc-v cs-mono a-fade" style={`--d:${1 + i * .9}s`}>{b.v}</div>
+          <div class={`tc-bar a-grow-y ${b.next ? 'tc-next' : ''}`} style={`height:${b.h}%;--d:${.5 + i * .9}s`}></div>
+          <div class="tc-name">{b.name}</div>
+          <div class="tc-y cs-mono cs-muted">{b.y} · {b.note}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</Slide>
+<style>
+  .tc-chart { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5cqw; padding: 0 6cqw; align-items: end; }
+  .tc-col { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: .8cqw; }
+  .tc-v { font-size: 3cqw; font-weight: 700; color: var(--purple-light); }
+  .tc-bar { width: 100%; background: linear-gradient(180deg, var(--purple-light), var(--purple)); min-height: 1cqw; }
+  .tc-next { background: repeating-linear-gradient(135deg, rgba(140,92,245,.5) 0 .8cqw, rgba(140,92,245,.2) .8cqw 1.6cqw); border: 1px dashed var(--purple-light); }
+  .tc-name { font-size: 2cqw; font-weight: 700; }
+  .tc-y { font-size: 1.3cqw; }
+</style>

@@ -1,0 +1,127 @@
+---
+title: "AI for Normal People (2027 Edition)"
+description: "You've used ChatGPT or Copilot. Here's what's going on underneath, and why it matters for what you pay."
+image: "../assets/ai-basics-2027.png"
+createdAt: 01-01-2027
+draft: false
+tags:
+  - ai
+---
+
+import Usage from '../../components/ai/Usage.astro';
+import Timeline from '../../components/ai/Timeline.astro';
+import Better from '../../components/ai/Better.astro';
+import Labs from '../../components/ai/Labs.astro';
+import TrainingCost from '../../components/ai/TrainingCost.astro';
+import Distill from '../../components/ai/Distill.astro';
+import ModelSizes from '../../components/ai/ModelSizes.astro';
+import NextWord from '../../components/ai/NextWord.astro';
+import Harness from '../../components/ai/Harness.astro';
+import MixMatch from '../../components/ai/MixMatch.astro';
+import Agent from '../../components/ai/Agent.astro';
+import Connect from '../../components/ai/Connect.astro';
+import Subsidy from '../../components/ai/Subsidy.astro';
+import Wrapper from '../../components/ai/Wrapper.astro';
+import Recap from '../../components/ai/Recap.astro';
+
+You've probably used ChatGPT or Copilot. But most people don't know what a "model" is, why there are so many, or why some $20 plans give you way more than others. The big idea: **the model and the app you use it through are two different things.** Once that clicks, the rest makes sense.
+
+I'm presenting this to my family, so every animation is also a slide. [Here's the full deck](/slides/ai-basics-2027/) (arrow keys to move, N for speaker notes).
+
+## Half of Us Use It
+
+About half of US adults use AI chatbots, and a quarter use them daily. Only 18% feel very confident doing it.
+
+<Usage slide={2} />
+
+## How We Got Here
+
+<Timeline slide={3} />
+
+ChatGPT launched in November 2022 as a chatbot. In 2023 and 2024 the hot thing was "chat with your documents," where the app pasted bits of your files into the conversation for the AI (called RAG). Then in 2025 came **agents**: AI that does things instead of just answering, and searches for what it needs itself. In 2026 those agents got connected to everything. 2027 is going to be even crazier.
+
+And it keeps getting better, super fast. Theo, a YouTuber who builds with AI, had AI make a browser fish game about seven months ago. In December he had a newer model make another one. Same kind of idea, wildly different result:
+
+<Better slide={4} />
+
+If you tried AI a while back and weren't impressed, try again.
+
+## The Labs
+
+The companies that build the AI are called **labs**. In the US, **OpenAI** and **Anthropic** lead, and **Google** and **SpaceX** (Grok, formerly xAI) are catching up fast. Google's Gemini 4 Neon was a lot of people's favorite model after it came out in November, and Grok 5 just went into beta on New Year's Eve.
+
+<Labs slide={5} />
+
+China has strong labs too, like **DeepSeek**, **Alibaba** (Qwen), and **Moonshot** (Kimi). US labs have caught several of them training on answers pulled from US models, which is a big part of how they caught up.
+
+## Training Is Ridiculously Expensive
+
+Building a model is called **training**, and it takes tens of thousands of specialized chips running for months. OpenAI said GPT-4 cost more than $100 million in 2023. Recent top models are estimated at several hundred million each, and billion-dollar runs are expected this year.
+
+<TrainingCost slide={6} />
+
+The labs train one giant model, then use it to teach smaller, cheaper ones.
+
+<Distill slide={7} />
+
+## Big, Medium, Small
+
+So every lab sells a family of sizes. Anthropic's are **Haiku**, **Sonnet**, **Opus**, and **Fable**, smallest to biggest. Bigger is smarter, slower, and pricier: the biggest costs 80 times more than the smallest.
+
+<ModelSizes slide={8} />
+
+Paid plans usually unlock the bigger models, though the free tiers are still pretty good.
+
+## The Model
+
+A model is a giant file that's really good at one thing: **predicting the next word.** It guesses what comes next, adds it, and guesses again.
+
+<NextWord slide={9} />
+
+On its own, it can't search the web, remember you, or read your email. It only knows what it was trained on, up to a cutoff date.
+
+## The Harness
+
+Everything else comes from the **harness**, the app wrapped around the model. ChatGPT, Claude, Gemini, and Copilot are all harnesses. The harness gives the model a chat window, memory, web search, your files, and connections to other services.
+
+<Harness slide={10} />
+
+So when "ChatGPT told me" something, the ChatGPT harness sent your message to one of OpenAI's models, maybe searched the web for it, and showed you the answer.
+
+## Mix and Match
+
+Each lab's own app uses its own models. Other harnesses mix and match: **Microsoft 365 Copilot** uses models from OpenAI and Anthropic inside Word, Excel, and Outlook. **GitHub Copilot** does the same for programmers, and **Perplexity** lets you pick from several labs.
+
+<MixMatch slide={11} />
+
+Two apps can run the exact same model and feel totally different, because the harness controls what the model sees and can do.
+
+## Tools Make It an Agent
+
+Give a model **tools** (search, read files, send email, use a website) and let it decide when to use them. It tries something, looks at the result, and keeps going until it's done. That's an **agent**.
+
+<Agent slide={12} />
+
+An agent is **only as powerful as what you connect it to.** Connections also give it context: if it can see your email, calendar, and documents, it knows who you are and what you're working on. Sticking with one AI app helps too, because its memory of you keeps building. At work and in my personal projects, I'm always looking for ways to connect my agent to everything so it can do the work for me.
+
+<Connect slide={13} />
+
+## Why Lab Plans Are a Steal
+
+Training is the expensive part, and it's already done. Actually answering your question (called **inference**) is cheap for the lab. They make their real money selling the models to businesses through an API at the prices above, and then pack their monthly plans with way more usage than that price would buy. One test estimated Anthropic's $200 plan covered about **$11,700** of API-priced usage in a month.
+
+<Subsidy slide={14} />
+
+Companies that don't make their own top models, sometimes called **wrappers**, have to buy them at full API price. Perplexity is $20 a month like everyone else, but every answer it gets from GPT or Claude costs it real money. It can't give you thousands of dollars of usage.
+
+<Wrapper slide={15} />
+
+The catch: comparing plans is hard. Most don't say how much usage you get (Perplexity's just says "average use"), and the limits change constantly.
+
+I pay for Anthropic. The usage limits are great, and I love their cloud sandboxes: my agents run on their machines, I can steer them from any computer or my phone, and they connect to all my services. More on that in [I Moved My Agents to the Cloud](/blog/cloud-agents/).
+
+## The Recap
+
+<Recap slide={16} />
+
+The model and the harness are different things. Most harnesses mix and match models, unless they're the lab's own app. Every plan gives different usage for what you pay, and that's hard to find and always changing. If you use AI a lot, paying the lab directly is usually the best deal.

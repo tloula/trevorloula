@@ -1,0 +1,41 @@
+---
+import Slide from './Slide.astro';
+const steps = [
+  { y: '2022', t: 'Chatbots', d: 'ChatGPT launches Nov 30. You type, it types back.' },
+  { y: '2023–24', t: '"Chat with your docs"', d: 'RAG: the app pastes bits of your files into the chat for it.' },
+  { y: 'Late 2024', t: 'A plug for tools', d: 'MCP: one standard way to connect AI to other apps.' },
+  { y: '2025', t: 'Agents', d: 'It stops just answering and starts doing. It searches for what it needs itself.' },
+  { y: '2026', t: 'Connected to everything', d: 'Email, calendar, files, any service with a login.' },
+  { y: '2027', t: '???', d: 'Probably even crazier.' },
+];
+---
+<Slide slide={Astro.props.slide} label="Four years from a chat box to agents that can use your accounts." tip="Today's AI apps can do a lot more than chat. Most people only use the chat part." tipDelay={5.4}>
+  <div class="ai-body">
+    <div class="a-up">
+      <div class="cs-kicker">How we got here</div>
+      <h3 class="cs-h">From chatbots to agents</h3>
+    </div>
+    <div class="tl">
+      <div class="tl-line a-grow-x" style="--d:.4s;--dur:4.2s"></div>
+      {steps.map((s, i) => (
+        <div class={`tl-step a-up ${i === steps.length - 1 ? 'tl-next' : ''}`} style={`--d:${.6 + i * .7}s`}>
+          <div class="tl-dot"></div>
+          <div class="tl-y cs-mono">{s.y}</div>
+          <div class="tl-t">{s.t}</div>
+          <div class="tl-d">{s.d}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</Slide>
+<style>
+  .tl { position: relative; flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.4cqw; padding-top: 3cqw; }
+  .tl-line { position: absolute; left: 0; right: 0; top: 4.2cqw; height: 2px; background: linear-gradient(90deg, var(--purple), var(--purple-light)); }
+  .tl-step { position: relative; display: flex; flex-direction: column; gap: .8cqw; padding-top: 3cqw; }
+  .tl-dot { position: absolute; top: .6cqw; left: 0; width: 1.4cqw; height: 1.4cqw; border-radius: 50%; background: var(--purple); box-shadow: 0 0 0 .5cqw #050505; }
+  .tl-y { font-size: 1.5cqw; color: var(--purple-light); }
+  .tl-t { font-size: 2.1cqw; font-weight: 700; line-height: 1.15; }
+  .tl-d { font-size: 1.5cqw; color: #a8a8a8; line-height: 1.35; }
+  .tl-next .tl-dot { background: #050505; border: 2px dashed var(--purple-light); }
+  .tl-next .tl-t { color: var(--purple-light); }
+</style>

@@ -10,8 +10,10 @@ interface Props {
   source?: string;
   /** Slide number in the talk deck, for the "fullscreen" link. */
   slide?: number;
+  /** Deck slug under /slides/ that the Fullscreen link opens. */
+  deck?: string;
 }
-const { label, source, slide } = Astro.props;
+const { label, source, slide, deck = 'cyber-hygiene-2026' } = Astro.props;
 ---
 
 <figure class="cyber-scene" data-scene>
@@ -22,7 +24,7 @@ const { label, source, slide } = Astro.props;
     <figcaption class="cs-caption">
       <span>{label}{source && <span class="cs-source"> Source: <Fragment set:html={source} /></span>}</span>
       <span class="cs-actions">
-        {slide && <a class="cs-btn" href={`/slides/cyber-hygiene-2026/#${slide}`} target="_blank">⛶ Fullscreen</a>}
+        {slide && <a class="cs-btn" href={`/slides/${deck}/#${slide}`} target="_blank">⛶ Fullscreen</a>}
         <button class="cs-btn cs-replay" type="button" aria-label="Replay animation">↻ Replay</button>
       </span>
     </figcaption>
