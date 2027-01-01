@@ -17,6 +17,7 @@ import TrainingCost from '../../components/ai/TrainingCost.astro';
 import Distill from '../../components/ai/Distill.astro';
 import ModelSizes from '../../components/ai/ModelSizes.astro';
 import NextWord from '../../components/ai/NextWord.astro';
+import Messages from '../../components/ai/Messages.astro';
 import Harness from '../../components/ai/Harness.astro';
 import MixMatch from '../../components/ai/MixMatch.astro';
 import Agent from '../../components/ai/Agent.astro';
@@ -81,11 +82,17 @@ A model is a giant file that's really good at one thing: **predicting the next w
 
 On its own, it can't search the web, remember you, or read your email. It only knows what it was trained on, up to a cutoff date.
 
+It doesn't even remember your conversation. The model is completely ephemeral: every time you hit send, the app sends it the **entire conversation from the top**, and it reads the whole thing fresh before writing its reply. Then it forgets all of it again.
+
+<Messages slide={10} />
+
+That's why really long chats get slower and sloppier. When you switch topics, start a new chat.
+
 ## The Harness
 
-Everything else comes from the **harness**, the app wrapped around the model. ChatGPT, Claude, Gemini, and Copilot are all harnesses. The harness gives the model a chat window, memory, web search, your files, and connections to other services.
+Everything else comes from the **harness**, the app wrapped around the model. ChatGPT, Claude, Gemini, and Copilot are all harnesses. The harness gives the model a chat window, memory (which is really just notes about you it slips into the conversation), web search, your files, and connections to other services.
 
-<Harness slide={10} />
+<Harness slide={11} />
 
 So when "ChatGPT told me" something, the ChatGPT harness sent your message to one of OpenAI's models, maybe searched the web for it, and showed you the answer.
 
@@ -93,7 +100,7 @@ So when "ChatGPT told me" something, the ChatGPT harness sent your message to on
 
 Each lab's own app uses its own models. Other harnesses mix and match: **Microsoft 365 Copilot** uses models from OpenAI and Anthropic inside Word, Excel, and Outlook. **GitHub Copilot** does the same for programmers, and **Perplexity** lets you pick from several labs.
 
-<MixMatch slide={11} />
+<MixMatch slide={12} />
 
 Two apps can run the exact same model and feel totally different, because the harness controls what the model sees and can do.
 
@@ -101,21 +108,21 @@ Two apps can run the exact same model and feel totally different, because the ha
 
 Give a model **tools** (search, read files, send email, use a website) and let it decide when to use them. It tries something, looks at the result, and keeps going until it's done. That's an **agent**.
 
-<Agent slide={12} />
+<Agent slide={13} />
 
 An agent is **only as powerful as what you connect it to.** Connections also give it context: if it can see your email, calendar, and documents, it knows who you are and what you're working on. Sticking with one AI app helps too, because its memory of you keeps building. At work and in my personal projects, I'm always looking for ways to connect my agent to everything so it can do the work for me.
 
-<Connect slide={13} />
+<Connect slide={14} />
 
 ## Why Lab Plans Are a Steal
 
 Training is the expensive part, and it's already done. Actually answering your question (called **inference**) is cheap for the lab. They make their real money selling the models to businesses through an API at the prices above, and then pack their monthly plans with way more usage than that price would buy. One test estimated Anthropic's $200 plan covered about **$11,700** of API-priced usage in a month.
 
-<Subsidy slide={14} />
+<Subsidy slide={15} />
 
 Companies that don't make their own top models, sometimes called **wrappers**, have to buy them at full API price. Perplexity is $20 a month like everyone else, but every answer it gets from GPT or Claude costs it real money. It can't give you thousands of dollars of usage.
 
-<Wrapper slide={15} />
+<Wrapper slide={16} />
 
 The catch: comparing plans is hard. Most don't say how much usage you get (Perplexity's just says "average use"), and the limits change constantly.
 
@@ -123,6 +130,6 @@ I pay for Anthropic. The usage limits are great, and I love their cloud sandboxe
 
 ## The Recap
 
-<Recap slide={16} />
+<Recap slide={17} />
 
 The model and the harness are different things. Most harnesses mix and match models, unless they're the lab's own app. Every plan gives different usage for what you pay, and that's hard to find and always changing. If you use AI a lot, paying the lab directly is usually the best deal.

@@ -10,6 +10,7 @@ import TrainingCost from '../../components/ai/TrainingCost.astro';
 import Distill from '../../components/ai/Distill.astro';
 import ModelSizes from '../../components/ai/ModelSizes.astro';
 import NextWord from '../../components/ai/NextWord.astro';
+import Messages from '../../components/ai/Messages.astro';
 import Harness from '../../components/ai/Harness.astro';
 import MixMatch from '../../components/ai/MixMatch.astro';
 import Agent from '../../components/ai/Agent.astro';
@@ -29,6 +30,7 @@ const notes = [
   'They train one giant model, then use it to teach smaller cheaper ones. That is why the small models are surprisingly good.',
   'So every lab sells sizes. Anthropic: Haiku, Sonnet, Opus, Fable. Biggest is 80x the price of the smallest. Paid plans unlock the bigger ones, but free tiers are still pretty good. For hard stuff, pick the biggest one you have.',
   'What a model actually is: a next-word predictor. It guesses the next word, adds it, guesses again. On its own it cannot search, remember you, or read your email. Text in, text out.',
+  'It does not even remember your conversation. Every time you hit send, the app sends the whole conversation from the top, and the model rereads all of it, replies, and forgets it again. That is why long chats get sloppy. New topic, new chat.',
   'Everything else is the harness: the app around the model. Chat window, memory, web search, files, connections, hidden instructions. ChatGPT, Claude, Copilot are harnesses. For anything recent, check it actually searched.',
   'The labs\' own apps use their own models. Copilot, GitHub Copilot, Perplexity mix and match. Same model can feel totally different in a different harness. Look for the model picker.',
   'Give the model tools and let it decide when to use them: that is an agent. It thinks, uses a tool, looks at the result, repeats until done. A chatbot tells you how. An agent does it.',
@@ -60,6 +62,7 @@ const notes = [
       <section class="slide"><Distill /></section>
       <section class="slide"><ModelSizes /></section>
       <section class="slide"><NextWord /></section>
+      <section class="slide"><Messages /></section>
       <section class="slide"><Harness /></section>
       <section class="slide"><MixMatch /></section>
       <section class="slide"><Agent /></section>
